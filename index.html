@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kākāpō's Advanced Earth &amp; Space Science Journey</title>
+    <!-- HTTPS-only CDNs: Tailwind CSS, Tone.js 14.8.49, and Macron-Verified Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* QA Phase 6 Smartphone Standards: Unrestricted vertical pan-y across html, body, scroll areas, and buttons */
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ecf7f2; /* Pounamu Fern-Mist Botanical & Observatory Palette */
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            touch-action: pan-y !important;
+            user-select: none;
+            -webkit-user-select: none;
+            overscroll-behavior-y: none;
+        }
+
+        /* Phase 2 Macron-Safe Serif Lock: Native Lora 700 prevents faux-bold synthesis or macron glyph fallback */
+        h1, h2, h3, .serif-heading {
+            font-family: 'Lora', serif;
+            font-weight: 700 !important;
+            font-synthesis: none;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        /* Phase 1 Pounamu Fern-Mist Botanical & Observatory Coordinate Grid (22px dot-grid + 88px gridlines) */
+        .pounamu-grid {
+            background-image:
+                radial-gradient(circle at 11px 11px, rgba(16, 185, 129, 0.16) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(13, 148, 136, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(13, 148, 136, 0.08) 1px, transparent 1px);
+            background-size: 22px 22px, 88px 88px, 88px 88px;
+            z-index: 0;
+        }
+
+        .pounamu-halo {
+            position: absolute;
+            top: -12%;
+            left: -10%;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.20) 0%, rgba(16, 185, 129, 0.14) 45%, rgba(255, 255, 255, 0) 72%);
+            border-radius: 50%;
+            animation: pulse-halo 5.5s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes pulse-halo {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.16); }
+        }
+
+        .animate-float { animation: float 4.2s ease-in-out infinite; transform-origin: bottom center; }
+        @keyframes float {
+            0% { transform: translateY(0px) scale(1) rotate(-1deg); }
+            50% { transform: translateY(-10px) scale(1.02) rotate(1deg); }
+            100% { transform: translateY(0px) scale(1) rotate(-1deg); }
+        }
+
+        .animate-bounce-fast { animation: bounce-fast 0.6s infinite; }
+        @keyframes bounce-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-16px); }
+        }
+
+        .animate-pulse-glow { animation: pulse-glow 2.6s infinite alternate; }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 14px rgba(16, 185, 129, 0.25); }
+            100% { box-shadow: 0 0 30px rgba(13, 148, 136, 0.50); }
+        }
+
+        /* Tactile Game Buttons with vertical scroll-safe touch-action */
+        .game-btn {
+            box-shadow: 0 5px 0px rgba(6, 78, 59, 0.16);
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease;
+            touch-action: pan-y !important;
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(4px) !important;
+            box-shadow: 0 1px 0px rgba(6, 78, 59, 0.16) !important;
+        }
+        .level-locked { filter: grayscale(100%) opacity(0.6); pointer-events: none; }
+
+        .error-shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0); }
+            40%, 60% { transform: translate3d(8px, 0, 0); }
+        }
+
+        .screen-container { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease-in-out; }
+        .slide-in-right { transform: translateX(0%); opacity: 1; pointer-events: auto; }
+        .slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .slide-out-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+
+        .particle { position: absolute; pointer-events: none; animation: pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards; z-index: 100; font-size: 2rem; }
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot)); opacity: 0; }
+        }
+
+        .star-filled { filter: grayscale(0%) opacity(1) drop-shadow(0 0 6px #f59e0b); transform: scale(1.12); transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .star-empty { filter: grayscale(100%) opacity(0.35); transform: scale(0.9); transition: all 0.3s; }
+
+        /* Flex-Safe Smartphone Scroll Container */
+        .scroll-area {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+            touch-action: pan-y !important;
+            overflow-y: auto !important;
+            overflow-x: hidden;
+            flex: 1 1 0%;
+            min-height: 0;
+        }
+        .scroll-area * { touch-action: pan-y !important; }
+        .scroll-area::-webkit-scrollbar { width: 10px; }
+        .scroll-area::-webkit-scrollbar-track { background: rgba(16, 185, 129, 0.1); border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(13, 148, 136, 0.45); border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+
+        /* Phase 3 Unified Amber TTS Focus Halo */
+        .tts-active {
+            box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.55) !important;
+            border-color: #f59e0b !important;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        /* Speech Bubble Pointer */
+        .speech-bubble { position: relative; }
+        .speech-bubble::after { content: ''; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); border-width: 18px 18px 0; border-style: solid; border-color: white transparent transparent transparent; display: block; width: 0; z-index: 1; }
+        .speech-bubble::before { content: ''; position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); border-width: 24px 24px 0; border-style: solid; border-color: #34d399 transparent transparent transparent; display: block; width: 0; z-index: 0; }
+
+        /* Ambient Botanical & Observatory Drifting Motifs */
+        .nature-element { position: absolute; opacity: 0.30; animation: drift linear infinite; pointer-events: none; z-index: 0; font-size: 3rem; filter: drop-shadow(0 4px 6px rgba(6, 78, 59, 0.1)); }
+        @keyframes drift { from { transform: translateX(-20vw) rotate(0deg); } to { transform: translateX(120vw) rotate(360deg); } }
+
+        #level-visual div { font-size: 3.75rem !important; line-height: 1 !important; }
+        @media (min-width: 640px) { #level-visual div { font-size: 5.5rem !important; } }
+
+        @keyframes banner-pop {
+            0% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .banner-enter { animation: banner-pop 0.28s ease-out forwards; }
+    </style>
+</head>
+<body>
+
+    <!-- Pounamu Fern-Mist Botanical & Observatory Background -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden pounamu-grid">
+        <div class="pounamu-halo"></div>
+        <div class="nature-element" style="top: 12%; animation-duration: 50s; font-size: 3.6rem;">🌍</div>
+        <div class="nature-element" style="top: 34%; animation-duration: 66s; animation-delay: -22s; font-size: 3.2rem;">🌿</div>
+        <div class="nature-element" style="top: 56%; animation-duration: 56s; animation-delay: -12s; font-size: 3.8rem;">🪐</div>
+        <div class="nature-element" style="top: 76%; animation-duration: 74s; animation-delay: -32s; font-size: 3.2rem;">🔭</div>
+        <div class="absolute bottom-0 w-full h-1/2 bg-gradient-to-t from-emerald-100/80 via-teal-50/40 to-transparent opacity-75"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 10 ENDEMIC / NATIVE AOTEAROA WILDLIFE SVGS (Zero <defs> / ID clashes) -->
+    <!-- Flagship Kākāpō (Hub, Stage 1, Finale) + Endemic Kererū (Stage 4)     -->
+    <!-- ===================================================================== -->
+    <template id="svg-kakapo">
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Kākāpō">
+            <path d="M44,98 L40,111 M44,98 L48,111 M74,98 L70,111 M74,98 L78,111" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+            <path d="M35,88 Q18,104 30,110 Q44,104 48,92 Z" fill="#3f6212"/>
+            <ellipse cx="60" cy="70" rx="34" ry="33" fill="#4d7c0f"/>
+            <ellipse cx="62" cy="75" rx="22" ry="23" fill="#84cc16" opacity="0.65"/>
+            <path d="M48,68 Q54,74 60,68 M60,74 Q66,80 72,74 M50,82 Q56,88 62,82 M64,84 Q70,90 76,84" stroke="#365314" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M27,62 Q18,78 33,90 Q44,82 40,62 Z" fill="#3f6212"/>
+            <path d="M93,62 Q102,78 87,90 Q76,82 80,62 Z" fill="#3f6212"/>
+            <circle cx="60" cy="39" r="24" fill="#65a30d"/>
+            <ellipse cx="51" cy="41" rx="11" ry="12" fill="#d9f99d" opacity="0.9"/>
+            <ellipse cx="69" cy="41" rx="11" ry="12" fill="#d9f99d" opacity="0.9"/>
+            <circle cx="50" cy="39" r="4" fill="#0f172a"/>
+            <circle cx="70" cy="39" r="4" fill="#0f172a"/>
+            <circle cx="51.4" cy="37.6" r="1.4" fill="#ffffff"/>
+            <circle cx="71.4" cy="37.6" r="1.4" fill="#ffffff"/>
+            <path d="M51,48 L42,50 M52,51 L44,55 M69,48 L78,50 M68,51 L76,55" stroke="#365314" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M54,44 Q60,41 66,44 Q64,55 60,57 Q56,55 54,44 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <path d="M56,47 Q60,49 64,47" stroke="#64748b" stroke-width="1.2" fill="none"/>
+        </svg>
+    </template>
+    <template id="svg-kekeno">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Kekeno">
+            <path d="M10,85 C30,95 70,95 80,70 C90,40 75,20 60,25 C50,28 45,45 35,55 C20,70 10,70 10,85 Z" fill="#4a4441"/>
+            <path d="M40,70 C50,85 70,80 60,65 Z" fill="#302c2a"/>
+            <circle cx="65" cy="35" r="3" fill="#0f172a"/>
+            <circle cx="80" cy="32" r="4" fill="#1a1a1a"/>
+            <path d="M82,35 L95,40 M82,38 L93,45" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <template id="svg-kiwi">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Kiwi">
+            <path d="M40,75 L40,90 M35,90 L45,90 M60,75 L60,90 M55,90 L65,90" stroke="#d97736" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="50" cy="55" rx="35" ry="25" fill="#5c4033"/>
+            <circle cx="25" cy="45" r="15" fill="#5c4033"/>
+            <path d="M12,50 Q5,65 2,80" stroke="#e8c39e" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="42" r="2.5" fill="#0f172a"/>
+        </svg>
+    </template>
+    <!-- Endemic Kererū (New Zealand Wood Pigeon) replacing legacy domesticated svg-huntaway -->
+    <template id="svg-kereru">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Kererū">
+            <path d="M44,82 L44,93 M40,93 L48,93 M58,82 L58,93 M54,93 L62,93" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M24,68 L8,82 L22,86 L36,75 Z" fill="#134e4a"/>
+            <ellipse cx="52" cy="58" rx="28" ry="26" fill="#0f766e"/>
+            <path d="M36,52 C42,46 64,46 72,56 C74,72 62,82 48,81 C36,80 31,66 36,52 Z" fill="#f8fafc"/>
+            <path d="M32,48 C24,58 28,74 44,72 C52,64 52,52 40,46 Z" fill="#115e59"/>
+            <path d="M34,53 C38,57 44,58 49,54" stroke="#6d28d9" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.75"/>
+            <circle cx="66" cy="30" r="14" fill="#047857"/>
+            <path d="M55,38 C60,44 72,44 77,37 C72,33 60,33 55,38 Z" fill="#0f766e"/>
+            <path d="M78,28 L91,31 L79,35 Z" fill="#f43f5e"/>
+            <circle cx="71" cy="27" r="3.2" fill="#e11d48"/>
+            <circle cx="71" cy="27" r="1.6" fill="#0f172a"/>
+            <circle cx="71.6" cy="26.4" r="0.6" fill="#ffffff"/>
+        </svg>
+    </template>
+    <template id="svg-kea">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Kea">
+            <path d="M40,80 L40,90 M55,80 L55,90" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,60 L5,85 L25,75 Z" fill="#4d5e3c"/>
+            <ellipse cx="45" cy="55" rx="25" ry="30" fill="#5e6b45"/>
+            <path d="M35,45 C50,45 65,70 45,80 Z" fill="#5e6b45"/>
+            <path d="M40,55 C55,55 60,70 45,75 Z" fill="#d95e16"/>
+            <circle cx="60" cy="35" r="18" fill="#5e6b45"/>
+            <path d="M75,30 C90,30 90,50 80,55 C85,45 80,40 75,40 Z" fill="#4a4a4a"/>
+            <circle cx="65" cy="32" r="2.5" fill="#0f172a"/>
+            <circle cx="55" cy="40" r="4" fill="#d95e16" opacity="0.6"/>
+        </svg>
+    </template>
+    <template id="svg-whio">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Whio">
+            <ellipse cx="50" cy="60" rx="35" ry="25" fill="#5A6B7C"/>
+            <circle cx="75" cy="40" r="15" fill="#5A6B7C"/>
+            <path d="M70,55 Q80,80 40,85 Z" fill="#8B4513"/>
+            <path d="M85,35 Q98,40 88,45 Z" fill="#E6DCC8"/>
+            <circle cx="78" cy="35" r="2.5" fill="#0f172a"/>
+        </svg>
+    </template>
+    <template id="svg-tui">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Tūī">
+            <path d="M30,80 Q50,90 65,70 Q75,40 60,30 Q40,30 30,50 Z" fill="#1A2B3C"/>
+            <circle cx="55" cy="60" r="6" fill="#ffffff"/>
+            <circle cx="65" cy="35" r="2.2" fill="#0f172a"/>
+            <path d="M68,32 Q85,35 68,40 Z" fill="#0f172a"/>
+        </svg>
+    </template>
+    <template id="svg-ruru">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Ruru">
+            <ellipse cx="50" cy="65" rx="30" ry="25" fill="#5C4033"/>
+            <circle cx="50" cy="35" r="22" fill="#4A3020"/>
+            <circle cx="40" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="60" cy="35" r="8" fill="#F4C430"/>
+            <circle cx="40" cy="35" r="3" fill="#0f172a"/>
+            <circle cx="60" cy="35" r="3" fill="#0f172a"/>
+            <path d="M45,45 L55,45 L50,55 Z" fill="#1e293b"/>
+        </svg>
+    </template>
+    <template id="svg-takahe">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Tākahē">
+            <ellipse cx="45" cy="60" rx="35" ry="30" fill="#204070"/>
+            <ellipse cx="70" cy="40" rx="15" ry="18" fill="#204070"/>
+            <path d="M80,30 Q95,45 80,55 Z" fill="#C03030"/>
+            <circle cx="75" cy="35" r="2.5" fill="#0f172a"/>
+            <path d="M35,80 L35,95 M55,80 L55,95" stroke="#C03030" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </template>
+    <template id="svg-piwakawaka">
+        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-2xl" role="img" aria-label="Pīwakawaka">
+            <path d="M40,55 C40,40 50,30 65,30 C75,30 80,40 75,55 C70,70 50,75 40,55 Z" fill="#8B5A2B"/>
+            <path d="M60,35 C70,35 75,45 70,55 Z" fill="#4A3020"/>
+            <ellipse cx="55" cy="50" rx="15" ry="10" fill="#E6DCC8"/>
+            <path d="M75,45 L85,42 L78,50 Z" fill="#334155"/>
+            <circle cx="65" cy="40" r="3" fill="#0f172a"/>
+            <circle cx="66" cy="39" r="1" fill="#ffffff"/>
+            <path d="M45,55 C20,40 10,60 15,80 C30,70 45,75 55,65 Z" fill="#A08060"/>
+            <path d="M15,80 C25,85 45,85 55,75" fill="none" stroke="#ffffff" stroke-width="2"/>
+            <path d="M50,70 L45,85 M55,70 L55,85" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- ===================================================================== -->
+    <!-- PHASE 6: 5-CONTROL TOP-RIGHT UTILITY BAR (Exact 172px at 320px width) -->
+    <!-- 44px Speed + 4x28px Icons + 4x4px Gaps = 172px => >= 36px clearance   -->
+    <!-- ===================================================================== -->
+    <div class="absolute top-2 sm:top-4 right-2 sm:right-4 z-[60] flex gap-1 sm:gap-2.5 pointer-events-auto items-center">
+        <button id="btn-educator" type="button" data-silent-click="true" class="game-btn bg-amber-500 hover:bg-amber-400 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-[3px] border-white shadow-md" title="Educator Notes & Voice Settings" aria-label="Educator Notes and Voice Settings">🎓</button>
+        <button id="btn-sfx" type="button" data-silent-click="true" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-[3px] border-white shadow-md ring-2 ring-amber-300" title="Sound Effects: ON" aria-pressed="true" aria-label="Toggle Sound Effects">🔔</button>
+        <button id="btn-music" type="button" data-silent-click="true" class="game-btn bg-teal-700 hover:bg-teal-600 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-[3px] border-white shadow-md" title="Ambient Music: OFF" aria-pressed="false" aria-label="Toggle Ambient Music">🎵</button>
+        <button id="btn-speed" type="button" data-silent-click="true" class="game-btn bg-teal-600 hover:bg-teal-500 text-white rounded-full w-11 h-7 sm:w-auto sm:px-3.5 sm:h-12 flex items-center justify-center gap-0.5 sm:gap-1.5 text-[10px] sm:text-sm font-bold border-2 sm:border-[3px] border-white shadow-md" title="Voice Speed: Normal 0.96x (Ages 10-12)" aria-label="Cycle Voice Reading Speed">
+            <span id="speed-icon" class="leading-none">🎙️</span>
+            <span id="speed-label" class="hidden sm:inline tracking-tight">Normal</span>
+            <span id="speed-short" class="sm:hidden tracking-tight font-extrabold">1x</span>
+        </button>
+        <button id="btn-speech" type="button" data-silent-click="true" class="game-btn bg-sky-600 hover:bg-sky-500 text-white rounded-full w-7 h-7 sm:w-12 sm:h-12 flex items-center justify-center text-xs sm:text-xl border-2 sm:border-[3px] border-white shadow-md" title="Read Aloud / Stop" aria-label="Read Aloud or Stop">🔊</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN HUB SCREEN                                                       -->
+    <!-- ===================================================================== -->
+    <div id="screen-hub" class="screen-container slide-in-right absolute inset-0 flex flex-col items-center pt-12 sm:pt-20 pb-4 z-20 pointer-events-none">
+        <div class="bg-white/95 p-4 sm:p-6 rounded-3xl shadow-2xl border-4 border-emerald-300 mb-3 sm:mb-5 text-center max-w-4xl mx-3 sm:mx-4 z-10 shrink-0 mt-1 sm:mt-0 relative overflow-hidden pointer-events-auto">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600"></div>
+
+            <!-- Flagship Kākāpō Medallion + Title Row -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-2 pt-1">
+                <div id="hub-kakapo-badge" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-50 border-3 border-emerald-300 p-1.5 shadow-inner shrink-0 animate-float"></div>
+                <div class="text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 mb-1">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] sm:text-xs font-bold uppercase tracking-wider border border-emerald-300">
+                            <span>🌿</span> Ages 10–12 • NZC Levels 3–4
+                        </span>
+                        <span id="hub-progress-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-950 text-[11px] sm:text-xs font-extrabold border border-teal-300">
+                            0 / 50 Concepts • 0 / 10 Stages
+                        </span>
+                    </div>
+                    <!-- Macron-Safe Gradient Heading with pt-1.5 pb-0.5 -->
+                    <h1 class="text-xl sm:text-3xl lg:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 via-teal-700 to-cyan-800 pt-1.5 pb-0.5 drop-shadow-sm serif-heading">Kākāpō's Advanced Earth &amp; Space Science Journey</h1>
+                </div>
+            </div>
+
+            <p class="text-emerald-950 text-xs sm:text-lg font-semibold max-w-2xl mx-auto mb-3" id="hub-instruction">Kia ora, Junior Kaitiaki! Pack your field notebook and telescope to investigate Aotearoa's geology, atmosphere, oceans, and night sky.</p>
+
+            <!-- Hub QA & Reset Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button id="btn-qa-unlock" type="button" class="game-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold border-2 border-amber-300 cursor-pointer" title="Toggle unlock on all 10 stages for classroom preview or QA">
+                    <span id="qa-unlock-icon">🔓</span>
+                    <span id="qa-unlock-label">QA Unlock All: OFF</span>
+                </button>
+                <button id="btn-reset-hub" type="button" class="game-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-900 text-xs sm:text-sm font-bold border-2 border-rose-200 cursor-pointer" title="Reset all mastery progress and re-lock stages">
+                    <span>🔄</span>
+                    <span>Reset Progress</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="map-nodes" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5 relative z-10 w-full max-w-5xl px-3 sm:px-4 scroll-area pb-36 sm:pb-16 pointer-events-auto"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LEVEL PLAY SCREEN                                                     -->
+    <!-- ===================================================================== -->
+    <div id="screen-level" class="screen-container slide-out-right absolute inset-0 flex flex-col z-10 pt-14 sm:pt-22 pointer-events-none">
+
+        <!-- Phase 6: Top-left Back + Mastery Stars capped at max-w-[40%] sm:max-w-[50%] -->
+        <div class="absolute top-2 sm:top-4 left-2 sm:left-4 z-50 flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2.5 pointer-events-auto max-w-[40%] sm:max-w-[50%]">
+            <button id="btn-back" type="button" class="game-btn bg-rose-500 hover:bg-rose-400 text-white rounded-full px-3 py-1 sm:px-5 sm:py-2.5 font-extrabold text-xs sm:text-lg border-2 sm:border-[3px] border-white whitespace-nowrap shadow-md">⬅️ Map</button>
+            <div id="level-progress" class="bg-white/95 rounded-full px-2 sm:px-3.5 py-0.5 sm:py-1.5 flex items-center gap-0.5 sm:gap-1 shadow-md border-2 border-emerald-300 min-h-[26px] sm:min-h-[42px] flex-wrap" aria-label="Mastered concept stars"></div>
+        </div>
+
+        <!-- Block Scroll Container with Inner Flex Layout for iOS Safari & Android Chrome -->
+        <div class="relative p-3 sm:p-7 scroll-area z-10 w-full pointer-events-auto" id="level-playarea">
+            <div class="flex flex-col items-center justify-start w-full max-w-4xl mx-auto">
+                <div class="flex flex-col items-center justify-center w-full relative shrink-0">
+                    <!-- Field Tier Badge -->
+                    <div id="level-tier-badge" class="mb-2 px-3.5 py-1 rounded-full bg-emerald-100/95 border-2 border-emerald-300 text-emerald-950 text-[11px] sm:text-sm font-bold uppercase tracking-wider shadow-sm text-center"></div>
+
+                    <!-- Keyboard-Accessible Question Speech Bubble -->
+                    <div id="instruction-box" tabindex="0" role="button" data-silent-click="true" aria-label="Read investigation prompt aloud or stop" class="speech-bubble bg-white p-4 sm:p-7 rounded-3xl shadow-xl border-4 sm:border-[6px] border-emerald-300 text-center w-full mb-5 sm:mb-8 transition-all duration-200 z-20 cursor-pointer focus:outline-none focus:ring-4 focus:ring-amber-400" title="Tap or press Enter/Space to hear scenario">
+                        <p id="level-instruction" class="text-base sm:text-2xl lg:text-3xl text-slate-800 leading-snug serif-heading"></p>
+                    </div>
+
+                    <!-- Floating Endemic Wildlife SVG + Concept Emblem -->
+                    <div class="flex items-center justify-center gap-4 sm:gap-8 mb-3 sm:mb-5">
+                        <div id="level-character" class="w-24 h-24 sm:w-36 sm:h-36 z-10 origin-bottom filter drop-shadow-2xl"></div>
+                        <div id="level-visual" class="bg-white/95 p-3.5 sm:p-6 rounded-full shadow-lg border-4 border-emerald-200 font-bold text-gray-800 text-center flex items-center justify-center min-w-[88px] min-h-[88px] sm:min-w-[118px] sm:min-h-[118px] transition-transform duration-200 animate-pulse-glow"></div>
+                    </div>
+
+                    <!-- Phase 3 & 4 Unified Feedback Banner (Amber Field Clue / Emerald Schema Takeaway + Self-Paced Advance) -->
+                    <div id="feedback-banner" aria-live="polite" class="hidden w-full max-w-3xl mb-4 rounded-3xl border-4 px-4 py-3.5 sm:px-6 sm:py-4 text-left shadow-lg z-20">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                                <span id="feedback-icon" class="text-2xl sm:text-3xl shrink-0">🧭</span>
+                                <div class="min-w-0">
+                                    <div id="feedback-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-0.5">Field Clue</div>
+                                    <p id="feedback-text" class="text-sm sm:text-lg font-semibold leading-snug"></p>
+                                </div>
+                            </div>
+                            <button id="btn-listen-feedback" type="button" data-silent-click="true" class="game-btn bg-white hover:bg-slate-50 border-2 border-slate-300 text-slate-800 rounded-2xl px-3 py-2 text-lg sm:text-xl shrink-0 shadow" title="Listen to feedback or stop" aria-label="Listen to feedback or stop">🔊</button>
+                        </div>
+                        <div id="feedback-action-row" class="hidden mt-3.5 pt-3 border-t border-emerald-300/70 flex justify-end">
+                            <button id="btn-next-brief" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-lg px-5 py-2.5 rounded-full border-2 border-white shadow-md flex items-center gap-2">
+                                <span id="btn-next-brief-label">Next Investigation</span>
+                                <span>➡️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Mobile Scroll Helper -->
+                    <button type="button" id="btn-scroll-hint" class="text-xs sm:text-sm font-bold text-emerald-950 bg-emerald-100 hover:bg-emerald-200 active:scale-95 transition-transform px-4 py-1.5 rounded-full border-2 border-emerald-300 mb-3 flex items-center gap-1.5 shadow-sm cursor-pointer">
+                        <span>↕️</span> Swipe or tap here to inspect all 3 hypotheses
+                    </button>
+                </div>
+
+                <!-- 3 Tactile Pastel Option Cards with Per-Option Listen Toggle -->
+                <div id="level-options" class="flex flex-col w-full max-w-3xl gap-3 sm:gap-4 shrink-0 px-0.5 sm:px-2"></div>
+
+                <!-- Phase 6: Explicit 45svh bottom scroll cushion -->
+                <div class="w-full h-[45svh] shrink-0 pointer-events-none"></div>
+            </div>
+        </div>
+
+        <!-- Question Transition Overlay -->
+        <div id="loading-overlay" class="absolute inset-0 bg-emerald-950/75 backdrop-blur-md z-[55] hidden flex-col items-center justify-center transition-opacity duration-200 opacity-0 pointer-events-none">
+            <div class="text-7xl animate-spin mb-5">🌍</div>
+            <h3 class="text-2xl sm:text-3xl text-emerald-50 bg-emerald-900/95 px-7 sm:px-9 py-3.5 rounded-full shadow-2xl border-4 border-emerald-400 serif-heading">Logging Field Data...</h3>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- STAGE SUCCESS MODAL (ARIA Dialog)                                     -->
+    <!-- ===================================================================== -->
+    <div id="modal-success" role="dialog" aria-modal="true" aria-labelledby="success-title" class="absolute inset-0 bg-emerald-950/60 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-2xl border-8 border-amber-400 text-center max-w-md w-full transform transition-transform scale-90" id="success-box">
+            <div class="text-7xl mb-4 animate-bounce">🌟</div>
+            <h2 class="text-3xl sm:text-4xl text-emerald-800 mb-3 serif-heading pt-1 pb-0.5" id="success-title">Ka pai! Stage Mastered!</h2>
+            <p class="text-base sm:text-xl font-semibold text-slate-700 mb-7" id="success-msg">You verified all five Earth &amp; Space principles for this expedition stage.</p>
+            <button id="btn-next" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xl sm:text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-lg">Return to Expedition Map</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FINALE MODAL (Featured Flagship Kākāpō Celebration, ARIA Dialog)      -->
+    <!-- ===================================================================== -->
+    <div id="modal-finale" role="dialog" aria-modal="true" aria-labelledby="finale-title" class="absolute inset-0 bg-emerald-950/80 flex items-center justify-center z-[70] hidden backdrop-blur-md pointer-events-auto p-4">
+        <div class="bg-white p-7 sm:p-10 rounded-3xl shadow-2xl border-8 border-emerald-500 text-center max-w-lg w-full transform transition-transform scale-90 relative overflow-hidden" id="finale-box">
+            <div class="absolute inset-0 pounamu-grid opacity-35 pointer-events-none"></div>
+            <div id="finale-kakapo" class="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-3 relative z-10 animate-float"></div>
+            <h2 id="finale-title" class="text-3xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 pt-1.5 pb-0.5 mb-3 relative z-10 serif-heading">Tino Pai Rawa Atu!</h2>
+            <p class="text-base sm:text-xl font-semibold text-slate-700 mb-7 relative z-10">You completed all 50 Earth &amp; Space Science investigations with Kākāpō! You are ready to protect Papatūānuku and explore the cosmos as a Junior Kaitiaki.</p>
+            <button id="btn-restart" type="button" class="game-btn bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xl sm:text-2xl py-4 px-8 rounded-full border-4 border-white w-full shadow-xl relative z-10">Reset Progress &amp; Play Again</button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- EDUCATOR NOTES & VOICE SETTINGS MODAL (Sweller CLT Citations, ARIA)   -->
+    <!-- ===================================================================== -->
+    <div id="modal-educator" role="dialog" aria-modal="true" aria-labelledby="educator-title" class="absolute inset-0 bg-emerald-950/65 flex items-center justify-center z-[80] hidden backdrop-blur-md pointer-events-auto p-3 sm:p-6">
+        <div class="bg-white p-5 sm:p-9 rounded-3xl shadow-2xl border-8 border-amber-500 max-w-3xl w-full transform transition-transform scale-90 max-h-[90vh] overflow-y-auto scroll-area" id="educator-box">
+            <h2 id="educator-title" class="text-2xl sm:text-4xl text-emerald-900 mb-4 text-center serif-heading pt-1 pb-0.5">Educator Notes &amp; Audio Controls</h2>
+
+            <!-- Single-Voice Selector + Live Active Voice Badge + Test Read-Aloud -->
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="text-base sm:text-xl text-emerald-900 serif-heading">🎙️ Single-Voice English Read-Aloud</h3>
+                    <span id="active-voice-badge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-emerald-300 text-emerald-900 text-xs font-bold">Detecting English voice...</span>
+                </div>
+                <p class="text-xs sm:text-sm text-emerald-900/90 mb-3 font-medium">Prioritizes warm NZ, Australian, UK, or US English female voices with seamless English equivalents for Te Reo Māori kupu, Earth &amp; Space STEM expansions, and accent-aware tuning for <strong>Kākāpō</strong>.</p>
+                <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                    <select id="voice-selector" aria-label="Select English narrator voice" class="flex-1 bg-white border-2 border-emerald-400 rounded-xl px-3 py-2.5 text-sm sm:text-base font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="">Loading browser voices...</option>
+                    </select>
+                    <button id="btn-test-voice" type="button" data-silent-click="true" class="game-btn bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm sm:text-base px-4 py-2.5 rounded-xl border-2 border-white shadow shrink-0">🔊 Test Read-Aloud</button>
+                </div>
+            </div>
+
+            <!-- Pedagogical & Sweller CLT Overview -->
+            <div class="text-slate-800 space-y-4 mb-6 text-sm sm:text-base leading-relaxed">
+                <p><strong>Kākāpō's Advanced Earth &amp; Space Science Journey (Core 50)</strong> targets upper primary and intermediate learners (<strong>Ages 10–12 / NZ Curriculum Levels 3–4 / Years 6–8</strong>), uniting Aotearoa experiential field inquiry with <strong>Cognitive Load Theory (CLT)</strong>.</p>
+
+                <ul class="list-disc pl-6 space-y-2.5">
+                    <li><strong>Managing Intrinsic Load (Element Interactivity):</strong> All 50 prompts stay within 18–32 words and progress systematically across four tiers—<em>Seed</em> (foundational planetary spheres), <em>Sprout</em> (weather, tectonics, and orbital mechanics), <em>Stem</em> (interior, atmospheric, and cosmic systems), and <em>Bloom</em> (applied field leadership and kaitiakitanga).</li>
+                    <li><strong>Optimizing Germane Load &amp; Fair Psychometrics:</strong> Every triad is length-balanced within &le; 15% character spread with Fisher-Yates shuffling to eliminate position and length cues. Incorrect choices present a diagnostic <em>Field Clue</em>; correct choices deliver a self-paced <em>Schema Takeaway</em> so learners reflect before advancing.</li>
+                    <li><strong>Respectful Visual &amp; Spoken Te Reo Māori:</strong> Verified macrons (native-bold <em>Lora</em> + <em>Inter</em>) appear across all screens to strengthen cultural literacy, while the single-voice audio engine renders smooth English equivalents with zero voice-switching pauses—retaining accent-tuned <strong>Kākāpō</strong>.</li>
+                    <li><strong>Smartphone Ergonomics &amp; Decoupled Audio:</strong> Engineered for 320px+ viewports with unrestricted vertical touch panning (<code>touch-action: pan-y</code>), a <code>45svh</code> bottom scroll cushion, keyboard accessibility, and independently toggleable Tone.js SFX and ambient music.</li>
+                </ul>
+
+                <!-- Required Peer-Reviewed Sweller CLT Citations -->
+                <div class="bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 mt-4">
+                    <h3 class="text-base sm:text-lg text-amber-950 mb-2 serif-heading">📚 Peer-Reviewed Cognitive Load Theory References</h3>
+                    <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-slate-800">
+                        <li>
+                            <strong>Primary Modern Synthesis:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (2019). Cognitive Architecture and Instructional Design: 20 Years Later. <em>Educational Psychology Review</em>, 31(2), 261–292.
+                            <a href="https://doi.org/10.1007/s10648-019-09465-5" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline break-all">https://doi.org/10.1007/s10648-019-09465-5</a>
+                        </li>
+                        <li>
+                            <strong>Foundational Architecture:</strong> Sweller, J., van Merriënboer, J. J. G., &amp; Paas, F. (1998). Cognitive Architecture and Instructional Design. <em>Educational Psychology Review</em>, 10(3), 251–296.
+                            <a href="https://doi.org/10.1023/A:1022193728205" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline break-all">https://doi.org/10.1023/A:1022193728205</a>
+                        </li>
+                        <li>
+                            <strong>Foundational Origin:</strong> Sweller, J. (1988). Cognitive Load During Problem Solving: Effects on Learning. <em>Cognitive Science</em>, 12(2), 257–285.
+                            <a href="https://doi.org/10.1207/s15516709cog1202_4" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline break-all">https://doi.org/10.1207/s15516709cog1202_4</a>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <button id="btn-close-educator" type="button" class="game-btn bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-lg sm:text-2xl py-3.5 px-8 rounded-full border-4 border-white w-full text-center shadow-lg">Back to Expedition</button>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+         * 1. APPLICATION STATE & TIMER HYGIENE (PHASE 7)
+         * ===================================================================== */
+        const GameState = {
+            unlockedLevel: 1,
+            savedProgressLevel: 1,
+            qaUnlockedAll: false,
+            completedLevels: new Set(),
+            masteredConcepts: new Set(),
+            currentLevelObj: null,
+            currentScreen: 'hub',
+            currentQuestionIndex: 0,
+            hasMasteredCurrentQuestion: false,
+            hasAdvancedCurrentQuestion: false,
+            isTransitioning: false,
+            activeFeedbackText: ""
+        };
+
+        // Centralized timer registry to prevent stale callbacks across fast navigation
+        const pendingTimers = new Set();
+        function scheduleSafeTimer(fn, delay) {
+            const id = setTimeout(() => {
+                pendingTimers.delete(id);
+                fn();
+            }, delay);
+            pendingTimers.add(id);
+            return id;
+        }
+
+        function clearPendingTimers() {
+            pendingTimers.forEach(id => clearTimeout(id));
+            pendingTimers.clear();
+        }
+
+        function hideLoadingOverlayImmediate() {
+            const loader = document.getElementById('loading-overlay');
+            if (!loader) return;
+            loader.classList.add('hidden', 'opacity-0', 'pointer-events-none');
+            loader.classList.remove('flex', 'pointer-events-auto');
+        }
+
+        // Pure Fisher-Yates shuffle returning a new array (eliminates option position bias)
+        function shuffleArray(source) {
+            const arr = [...source];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Age-Calibrated Speech Pacing for Ages 10-12 (0.96x Normal / 0.84x Steady / 1.08x Brisk)
+        const SpeechPacing = {
+            modes: [
+                { rate: 0.96, pauseMs: 250, label: 'Normal', shortLabel: '1x',   icon: '🎙️', title: 'Voice Speed: Normal 0.96x (Ages 10-12)' },
+                { rate: 0.84, pauseMs: 340, label: 'Steady', shortLabel: '0.8x', icon: '🐢', title: 'Voice Speed: Steady 0.84x' },
+                { rate: 1.08, pauseMs: 190, label: 'Brisk',  shortLabel: '1.1x', icon: '⚡', title: 'Voice Speed: Brisk 1.08x' }
+            ],
+            currentIndex: 0,
+            get current() { return this.modes[this.currentIndex]; },
+            cycle() {
+                this.currentIndex = (this.currentIndex + 1) % this.modes.length;
+                return this.current;
+            }
+        };
+
+        /* =====================================================================
+         * 2. DECOUPLED TONE.JS AUDIO MANAGER (TRY/CATCH ISOLATED)
+         * ===================================================================== */
+        const SoundManager = {
+            isSfxEnabled: true,
+            isMusicPlaying: false,
+            initialized: false,
+            bgMusic: null,
+            bgParts: [],
+            uiSynth: null,
+            fxSynth: null,
+            errorSynth: null,
+
+            ensureInit() {
+                if (this.initialized) return true;
+                if (typeof Tone === 'undefined') return false;
+                try {
+                    this.uiSynth = new Tone.Synth({
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.01, decay: 0.08, sustain: 0, release: 0.08 }
+                    }).toDestination();
+                    this.uiSynth.volume.value = -14;
+
+                    this.fxSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.04, decay: 0.28, sustain: 0.18, release: 0.85 }
+                    }).toDestination();
+                    this.fxSynth.volume.value = -11;
+
+                    this.errorSynth = new Tone.MembraneSynth({
+                        pitchDecay: 0.05, octaves: 2,
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.01, decay: 0.25, sustain: 0, release: 0.2 }
+                    }).toDestination();
+                    this.errorSynth.volume.value = -10;
+
+                    this.bgMusic = new Tone.Synth({
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.2, decay: 0.3, sustain: 0.2, release: 1 }
+                    }).toDestination();
+                    this.bgMusic.volume.value = -26;
+
+                    const melodies = [
+                        [{ time: "0:0:0", note: "C4", dur: "4n" }, { time: "0:1:0", note: "G4", dur: "4n" }, { time: "0:2:0", note: "E4", dur: "2n" }],
+                        [{ time: "0:0:0", note: "D4", dur: "4n" }, { time: "0:1:0", note: "A4", dur: "4n" }, { time: "0:2:0", note: "F4", dur: "2n" }]
+                    ];
+
+                    this.bgParts = melodies.map(mel => {
+                        const part = new Tone.Part((time, value) => {
+                            try { this.bgMusic.triggerAttackRelease(value.note, value.dur, time); } catch (_) {}
+                        }, mel);
+                        part.loop = true;
+                        part.loopEnd = "1m";
+                        return part;
+                    });
+
+                    Tone.Transport.loop = true;
+                    Tone.Transport.loopEnd = "8m";
+                    this.bgParts[0].start("0m").stop("4m");
+                    this.bgParts[1].start("4m").stop("8m");
+                    Tone.Transport.bpm.value = 92;
+
+                    this.initialized = true;
+                    return true;
+                } catch (_) {
+                    return false;
+                }
+            },
+
+            async ensureReady() {
+                if (typeof Tone === 'undefined') return false;
+                try {
+                    if (Tone.context && Tone.context.state !== 'running') {
+                        await Tone.start();
+                    }
+                    return this.ensureInit();
+                } catch (_) {
+                    return false;
+                }
+            },
+
+            playClick() {
+                if (!this.isSfxEnabled) return;
+                this.ensureReady().then(ready => {
+                    if (!ready || !this.uiSynth || !this.isSfxEnabled) return;
+                    try { this.uiSynth.triggerAttackRelease("A5", "32n"); } catch (_) {}
+                });
+            },
+
+            playSuccess() {
+                if (!this.isSfxEnabled) return;
+                this.ensureReady().then(ready => {
+                    if (!ready || !this.fxSynth || !this.isSfxEnabled) return;
+                    try {
+                        const now = Tone.now();
+                        this.fxSynth.triggerAttackRelease(["C4", "E4", "G4", "C5"], "8n", now);
+                    } catch (_) {}
+                });
+            },
+
+            playError() {
+                if (!this.isSfxEnabled) return;
+                this.ensureReady().then(ready => {
+                    if (!ready || !this.errorSynth || !this.isSfxEnabled) return;
+                    try { this.errorSynth.triggerAttackRelease("C2", "8n"); } catch (_) {}
+                });
+            },
+
+            toggleSfx() {
+                this.isSfxEnabled = !this.isSfxEnabled;
+                const btn = document.getElementById('btn-sfx');
+                if (!btn) return;
+                if (this.isSfxEnabled) {
+                    btn.textContent = '🔔';
+                    btn.title = 'Sound Effects: ON';
+                    btn.setAttribute('aria-pressed', 'true');
+                    btn.classList.remove('bg-slate-500', 'hover:bg-slate-400');
+                    btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'ring-2', 'ring-amber-300');
+                    this.playClick();
+                } else {
+                    btn.textContent = '🔕';
+                    btn.title = 'Sound Effects: OFF';
+                    btn.setAttribute('aria-pressed', 'false');
+                    btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500', 'ring-2', 'ring-amber-300');
+                    btn.classList.add('bg-slate-500', 'hover:bg-slate-400');
+                }
+            },
+
+            async toggleMusic() {
+                const ready = await this.ensureReady();
+                if (!ready) return;
+                const btn = document.getElementById('btn-music');
+                if (!btn) return;
+                try {
+                    if (this.isMusicPlaying) {
+                        Tone.Transport.pause();
+                        btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500', 'ring-2', 'ring-amber-300');
+                        btn.classList.add('bg-teal-700', 'hover:bg-teal-600');
+                        btn.setAttribute('aria-pressed', 'false');
+                        btn.title = 'Ambient Music: OFF';
+                        this.isMusicPlaying = false;
+                    } else {
+                        Tone.Transport.start();
+                        btn.classList.remove('bg-teal-700', 'hover:bg-teal-600');
+                        btn.classList.add('bg-indigo-600', 'hover:bg-indigo-500', 'ring-2', 'ring-amber-300');
+                        btn.setAttribute('aria-pressed', 'true');
+                        btn.title = 'Ambient Music: ON';
+                        this.isMusicPlaying = true;
+                    }
+                } catch (_) {}
+            }
+        };
+
+        /* =====================================================================
+         * 3. SINGLE-VOICE ENGLISH SPEECH ENGINE (PHASES 2 & 3)
+         *    - NZ -> AU -> GB -> US female voice ranking
+         *    - Unicode \p{L}\p{N} lookarounds + 40-entry Earth & Space kupu map
+         *    - Accent-tuned Kākāpō + STEM expansions + u-consonant A/An guard
+         *    - Unified toggleSpeak() with amber .tts-active halo
+         * ===================================================================== */
+        const FEMALE_VOICE_PRIORITY = ['molly', 'aria', 'natasha', 'sonia', 'libby', 'karen', 'catherine', 'hazel', 'samantha', 'victoria', 'moira', 'tessa', 'serena', 'martha', 'zoe'];
+        const MALE_VOICE_HINTS = ['daniel', 'gordon', 'david', 'mark', 'george', 'james', 'mitchell', 'william', 'ryan', 'guy', 'alex', 'fred', 'oliver', 'arthur'];
+
+        const englishSpokenMap = {
+            "Kā Roimata o Hine Hukatere": "Franz Josef Glacier",
+            "Kā Tiritiri o te Moana": "the Southern Alps",
+            "Te Moana-nui-a-Kiwa": "the Pacific Ocean",
+            "Te Waka o Tamarereti": "the Canoe of Tamarereti star pattern",
+            "Te Whanganui-a-Tara": "Wellington",
+            "Tino Pai Rawa Atu": "Outstanding work",
+            "Aoraki Mackenzie": "Mount Cook Mackenzie",
+            "Aotearoa New Zealand": "New Zealand",
+            "Taranaki Maunga": "Mount Taranaki",
+            "Te Waipounamu": "the South Island",
+            "Te Reo Māori": "the Indigenous New Zealand language",
+            "Kaitiakitanga": "environmental guardianship",
+            "Manaakitanga": "warm hospitality",
+            "Papatūānuku": "Mother Earth",
+            "Pīwakawaka": "fantail",
+            "Tairāwhiti": "Gisborne",
+            "Kaitiaki": "guardian",
+            "Aotearoa": "New Zealand",
+            "Matariki": "the Pleiades star cluster",
+            "Whakaari": "White Island",
+            "Pounamu": "greenstone",
+            "Rakiura": "Stewart Island",
+            "Tākahē": "takahe bird",
+            "Kererū": "native wood pigeon",
+            "Takapō": "Lake Tekapo",
+            "Aoraki": "Mount Cook",
+            "Kekeno": "New Zealand fur seal",
+            "Kia ora": "Hello",
+            "Tino pai": "Great work",
+            "Ka pai": "Well done",
+            "Taupō": "Taupo",
+            "Whio": "blue duck",
+            "Ruru": "morepork owl",
+            "Kura": "school",
+            "Kupu": "words",
+            "Māori": "Indigenous New Zealand",
+            "Tūī": "tui songbird"
+        };
+
+        const sortedSpokenKeys = Object.keys(englishSpokenMap).sort((a, b) => b.length - a.length);
+
+        const SpeechEngine = {
+            currentVoice: null,
+            userSelectedVoiceURI: null,
+            activeUtterance: null,
+            activeTargetEl: null,
+            activeKey: null,
+            speechTimeout: null,
+            sessionId: 0,
+
+            scoreVoice(voice) {
+                const lang = (voice.lang || '').replace('_', '-').toLowerCase();
+                if (!lang.startsWith('en')) return -1;
+
+                let score = 0;
+                if (lang.startsWith('en-nz')) score += 400;
+                else if (lang.startsWith('en-au')) score += 300;
+                else if (lang.startsWith('en-gb')) score += 200;
+                else if (lang.startsWith('en-us')) score += 100;
+                else score += 50;
+
+                const lowerName = (voice.name || '').toLowerCase();
+                const femaleIdx = FEMALE_VOICE_PRIORITY.findIndex(n => lowerName.includes(n));
+                if (femaleIdx !== -1) {
+                    score += 180 - femaleIdx * 5;
+                } else if (lowerName.includes('female') || lowerName.includes('woman')) {
+                    score += 120;
+                }
+
+                if (MALE_VOICE_HINTS.some(n => lowerName.includes(n)) || lowerName.includes('male')) {
+                    score -= 120;
+                }
+
+                if (lowerName.includes('natural') || lowerName.includes('online') || lowerName.includes('google') || lowerName.includes('enhanced')) {
+                    score += 25;
+                }
+                return score;
+            },
+
+            isNonRhoticVoice(voice) {
+                if (!voice || !voice.lang) return true;
+                const lang = voice.lang.replace('_', '-').toLowerCase();
+                return lang.startsWith('en-nz') || lang.startsWith('en-au') || lang.startsWith('en-gb') || lang.startsWith('en-za');
+            },
+
+            updateActiveVoiceBadge() {
+                const badge = document.getElementById('active-voice-badge');
+                if (!badge) return;
+                if (!this.currentVoice) {
+                    badge.textContent = 'Default English • Kaarkaarpaw';
+                    return;
+                }
+                const tuning = this.isNonRhoticVoice(this.currentVoice) ? 'Kaarkaarpaw' : 'Kaahkaahpoh';
+                badge.textContent = `${this.currentVoice.name} (${this.currentVoice.lang}) • ${tuning}`;
+            },
+
+            populateVoiceSelector(sortedEnglishVoices) {
+                const selector = document.getElementById('voice-selector');
+                if (!selector) return;
+                selector.textContent = '';
+
+                if (!sortedEnglishVoices.length) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Default Browser English Voice';
+                    selector.appendChild(opt);
+                    this.updateActiveVoiceBadge();
+                    return;
+                }
+
+                sortedEnglishVoices.forEach(v => {
+                    const opt = document.createElement('option');
+                    opt.value = v.voiceURI;
+                    opt.textContent = `${v.name} (${v.lang})`;
+                    if (this.currentVoice && v.voiceURI === this.currentVoice.voiceURI) {
+                        opt.selected = true;
+                    }
+                    selector.appendChild(opt);
+                });
+                this.updateActiveVoiceBadge();
+            },
+
+            loadVoices() {
+                if (!('speechSynthesis' in window)) return;
+                try {
+                    const allVoices = window.speechSynthesis.getVoices();
+                    if (!allVoices.length) {
+                        this.updateActiveVoiceBadge();
+                        return;
+                    }
+
+                    const englishVoices = allVoices
+                        .filter(v => (v.lang || '').toLowerCase().startsWith('en'))
+                        .sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+
+                    if (this.userSelectedVoiceURI) {
+                        const chosen = englishVoices.find(v => v.voiceURI === this.userSelectedVoiceURI);
+                        if (chosen) this.currentVoice = chosen;
+                    }
+                    if (!this.currentVoice && englishVoices.length) {
+                        this.currentVoice = englishVoices[0];
+                    }
+
+                    this.populateVoiceSelector(englishVoices);
+                } catch (_) {}
+            },
+
+            sanitizeForSpeech(text, voiceObj = this.currentVoice) {
+                if (!text) return "";
+                let safeText = String(text);
+
+                // 1. Flagship Exception: Accent-aware vowel tuning for Kākāpō using Unicode boundaries
+                const kakapoPronunciation = this.isNonRhoticVoice(voiceObj) ? "Kaarkaarpaw" : "Kaahkaahpoh";
+                safeText = safeText.replace(/(?<![\p{L}\p{N}])Kākāpō('s)?(?![\p{L}\p{N}])/giu, (_, possessive) => {
+                    return `${kakapoPronunciation}${possessive || ''}`;
+                });
+
+                // 2. Replace Te Reo Māori phrases & kupu longest-key-first using Unicode \p{L}\p{N} lookarounds
+                for (const key of sortedSpokenKeys) {
+                    const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const regex = new RegExp(`(?<![\\p{L}\\p{N}])(${escapedKey})(?![\\p{L}\\p{N}])`, "giu");
+                    safeText = safeText.replace(regex, englishSpokenMap[key]);
+                }
+
+                // 3. Earth & Space STEM notation expansions
+                safeText = safeText
+                    .replace(/NZC\s+Levels?\s*3[–-]4/gi, "New Zealand Curriculum Levels 3 to 4")
+                    .replace(/NZC\s+L3[–-]4/gi, "New Zealand Curriculum Levels 3 to 4")
+                    .replace(/(?<![\p{L}\p{N}])CLT(?![\p{L}\p{N}])/gu, "Cognitive Load Theory")
+                    .replace(/(?<![\p{L}\p{N}])UV(?![\p{L}\p{N}])/gu, "ultraviolet")
+                    .replace(/(?<![\p{L}\p{N}])O[3₃](?![\p{L}\p{N}])/gu, "ozone")
+                    .replace(/(\d[\d,.]*)\s*°C/gi, "$1 degrees Celsius")
+                    .replace(/(\d[\d,.]*)\s*°/g, "$1 degrees")
+                    .replace(/(\d[\d,.]*)\s*km(?![\p{L}\p{N}])/giu, "$1 kilometres")
+                    .replace(/(\d[\d,.]*)\s*cm(?![\p{L}\p{N}])/giu, "$1 centimetres")
+                    .replace(/(\d[\d,.]*)\s*mm(?![\p{L}\p{N}])/giu, "$1 millimetres")
+                    .replace(/(\d[\d,.]*)\s*m(?![\p{L}\p{N}])/giu, "$1 metres")
+                    .replace(/(\d[\d,.]*)\+/g, "$1 or more")
+                    .replace(/(\d[\d,.]*)%/g, "$1 percent")
+                    .replace(/≤/g, "less than or equal to")
+                    .replace(/~(\d)/g, "about $1")
+                    .replace(/\s*[—–]\s*/g, ", ")
+                    .replace(/(?<![\p{L}])'([^']+)'(?![\p{L}])/gu, "$1");
+
+                // 4. Hardened post-substitution English article cleanup with u-consonant guard
+                safeText = safeText
+                    .replace(/\bthe\s+the\b/gi, "the")
+                    .replace(/\ban\s+(?!(?:[aeiouh](?![a-z]*\b)|[aeio]|u(?!(?:ni|use|usu|one|eu|ut|ur|u-))))([bcdfghjklmnpqrstvwxyz])/gi, "a $1")
+                    .replace(/\ban\s+(New Zealand|guardian|fantail|native|greenstone|morepork|blue duck|tui|takahe|Stewart Island|Lake|Mount|Gisborne|Wellington|Franz Josef|Mother Earth|school|unique|uniquely|universe|user|uniform|U-shaped)/gi, "a $1")
+                    .replace(/\ba\s+(?!(?:uni|use|usu|one|eu|ut|ur|u-))([aeiou]\w*)/gi, "an $1")
+                    .replace(/\s{2,}/g, " ");
+
+                return safeText.trim();
+            },
+
+            clearHalo() {
+                if (this.activeTargetEl) {
+                    this.activeTargetEl.classList.remove('tts-active');
+                    this.activeTargetEl = null;
+                }
+            },
+
+            stop() {
+                this.sessionId++;
+                if (this.speechTimeout) {
+                    clearTimeout(this.speechTimeout);
+                    this.speechTimeout = null;
+                }
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (_) {}
+                }
+                this.clearHalo();
+                this.activeUtterance = null;
+                this.activeKey = null;
+            },
+
+            // Unified play/stop toggle with amber .tts-active halo on target element
+            toggleSpeak(text, targetEl = null, key = null) {
+                const resolvedKey = key || `${text}`;
+                if (this.activeKey && this.activeKey === resolvedKey) {
+                    this.stop();
+                    return;
+                }
+                this.speak(text, targetEl, resolvedKey);
+            },
+
+            speak(text, targetEl = null, key = null) {
+                if (!('speechSynthesis' in window) || !text) return;
+
+                this.stop();
+                const currentSession = this.sessionId;
+                this.activeKey = key || `${text}`;
+                this.activeTargetEl = targetEl;
+
+                this.speechTimeout = setTimeout(() => {
+                    if (currentSession !== this.sessionId) return;
+                    if (!this.currentVoice) this.loadVoices();
+
+                    try {
+                        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                    } catch (_) {}
+
+                    const cleanText = this.sanitizeForSpeech(text, this.currentVoice);
+                    const rawChunks = cleanText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanText];
+                    const chunks = rawChunks.map(c => c.trim()).filter(Boolean);
+                    const pacing = SpeechPacing.current;
+
+                    let chunkIndex = 0;
+                    const finishAll = () => {
+                        if (currentSession !== this.sessionId) return;
+                        this.clearHalo();
+                        this.activeUtterance = null;
+                        this.activeKey = null;
+                    };
+
+                    const speakNextChunk = () => {
+                        if (currentSession !== this.sessionId) return;
+                        if (chunkIndex >= chunks.length) {
+                            finishAll();
+                            return;
+                        }
+
+                        try {
+                            const utterance = new SpeechSynthesisUtterance(chunks[chunkIndex]);
+                            this.activeUtterance = utterance;
+                            if (this.currentVoice) utterance.voice = this.currentVoice;
+                            utterance.rate = pacing.rate;
+                            utterance.pitch = 1.02;
+
+                            if (targetEl && chunkIndex === 0) {
+                                utterance.onstart = () => {
+                                    if (currentSession === this.sessionId) targetEl.classList.add('tts-active');
+                                };
+                                targetEl.classList.add('tts-active');
+                            }
+
+                            utterance.onend = () => {
+                                if (currentSession !== this.sessionId) return;
+                                chunkIndex++;
+                                if (chunkIndex < chunks.length) {
+                                    this.speechTimeout = setTimeout(speakNextChunk, pacing.pauseMs);
+                                } else {
+                                    finishAll();
+                                }
+                            };
+
+                            utterance.onerror = () => {
+                                if (currentSession !== this.sessionId) return;
+                                finishAll();
+                            };
+
+                            window.speechSynthesis.speak(utterance);
+                        } catch (_) {
+                            finishAll();
+                        }
+                    };
+
+                    speakNextChunk();
+                }, 40);
+            }
+        };
+
+        if ('speechSynthesis' in window) {
+            try {
+                window.speechSynthesis.onvoiceschanged = () => SpeechEngine.loadVoices();
+            } catch (_) {}
+            SpeechEngine.loadVoices();
+        }
+
+        /* =====================================================================
+         * 4. CORE 50 CURRICULUM DATA (AGES 10-12 / NZC L3-4 / SWELLER CLT)
+         *    - conceptId: 1..50 across 10 Stages (Seed -> Sprout -> Stem -> Bloom)
+         *    - All 50 prompts calibrated within 22-24 words (inside 18-32)
+         *    - All 50 option triads length-balanced to <= 9% spread (inside <= 15%)
+         * ===================================================================== */
+        const levelsData = [
+            {
+                id: 1,
+                tier: "Seed Tier • Foundational Spheres",
+                title: "1. The Seed: Earth's Spheres & Sun",
+                icon: "🌍",
+                subject: "Planet, Crust, Oceans, Atmosphere & Sun",
+                characterId: "svg-kakapo",
+                questions: [
+                    {
+                        conceptId: 1,
+                        instruction: "Comparing satellite photos of Mars and Earth in science class, you notice liquid oceans, clouds, and forests. What makes Earth a uniquely habitable planet?",
+                        visualHTML: `<div class="text-7xl">🌍</div>`,
+                        options: [
+                            "Balanced distance from the Sun, liquid water, a protective atmosphere, and active geology sustain life.",
+                            "Being the largest planet in our solar system keeps its surface warm without needing any atmosphere.",
+                            "Remaining completely stationary in space allows the Sun to orbit closely around Earth's equator."
+                        ],
+                        correctAnswer: "Balanced distance from the Sun, liquid water, a protective atmosphere, and active geology sustain life.",
+                        hint: "Think about the combination of solar distance, breathable air, liquid water, and planetary motion that lets ecosystems thrive.",
+                        successMsg: "Ka pai! Earth orbits in the habitable zone where liquid water, a protective atmosphere, and active geology sustain life."
+                    },
+                    {
+                        conceptId: 2,
+                        instruction: "Walking along Te Whanganui-a-Tara's rocky coast, you study uplifted coastal terraces above sea level. Which thin, rigid outer layer of Earth are you standing on?",
+                        visualHTML: `<div class="text-7xl">🪨</div>`,
+                        options: [
+                            "The lithosphere—Earth's solid rocky crust and rigid uppermost mantle shaped by slow tectonic uplift.",
+                            "The molten outer core that rose directly onto the shoreline and cooled during the latest high tide.",
+                            "The soft, semi-fluid asthenosphere exposed whenever storm waves wash away loose coastal shingle."
+                        ],
+                        correctAnswer: "The lithosphere—Earth's solid rocky crust and rigid uppermost mantle shaped by slow tectonic uplift.",
+                        hint: "Identify the rigid outermost rocky shell that forms continents, ocean basins, and active fault lines.",
+                        successMsg: "Tino pai! We live on the rigid crust and uppermost mantle—the lithosphere—which uplifts along Aotearoa's plate boundary."
+                    },
+                    {
+                        conceptId: 3,
+                        instruction: "Studying a globe centred on Te Moana-nui-a-Kiwa, you see blue water almost everywhere. Why are Earth's vast saline oceans essential to our global climate?",
+                        visualHTML: `<div class="text-7xl">🌊</div>`,
+                        options: [
+                            "Covering about 71% of Earth, oceans absorb and move solar heat while driving the global water cycle.",
+                            "Freezing solid across the equator each night stops continental land temperatures from rising rapidly.",
+                            "Holding zero dissolved gases allows salty ocean water to stop rainclouds forming over island chains."
+                        ],
+                        correctAnswer: "Covering about 71% of Earth, oceans absorb and move solar heat while driving the global water cycle.",
+                        hint: "Consider how much of Earth's surface is water and how slowly water heats up and cools down compared to land.",
+                        successMsg: "Ka pai! Covering about 71% of Earth, oceans act as a massive thermal regulator and fuel the global water cycle."
+                    },
+                    {
+                        conceptId: 4,
+                        instruction: "Launching a weather balloon over Canterbury, sensors record air pressure dropping rapidly with altitude. What keeps Earth's layered atmosphere from drifting into space?",
+                        visualHTML: `<div class="text-7xl">☁️</div>`,
+                        options: [
+                            "Earth's gravitational pull holds this layered envelope of nitrogen, oxygen, and trace gases nearby.",
+                            "A rigid dome of frozen high-altitude clouds seals the sky and traps all air molecules underneath.",
+                            "Breaking coastal waves continually pump fresh nitrogen out of seawater faster than air can escape."
+                        ],
+                        correctAnswer: "Earth's gravitational pull holds this layered envelope of nitrogen, oxygen, and trace gases nearby.",
+                        hint: "Think about the invisible planetary force that pulls both rocks and air molecules toward Earth's centre.",
+                        successMsg: "Awesome! Gravity anchors Earth's atmosphere, keeping the densest, breathable air concentrated near the surface."
+                    },
+                    {
+                        conceptId: 5,
+                        instruction: "Checking solar panels on your kura roof, you trace the electricity back to sunlight. What process deep inside the Sun generates this immense energy?",
+                        visualHTML: `<div class="text-7xl">☀️</div>`,
+                        options: [
+                            "Nuclear fusion presses hydrogen atoms into helium under extreme core heat, releasing vast radiation.",
+                            "Chemical combustion uses stored oxygen inside the Sun to burn massive underground deposits of coal.",
+                            "Surface friction from comets and asteroids scraping past the Sun keeps its rocky exterior glowing."
+                        ],
+                        correctAnswer: "Nuclear fusion presses hydrogen atoms into helium under extreme core heat, releasing vast radiation.",
+                        hint: "Remember there is no oxygen for fire in space—stars generate energy by fusing light atoms under immense core pressure.",
+                        successMsg: "Tino pai! Nuclear fusion in the Sun's core powers Earth's weather, photosynthesis, and solar energy."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                tier: "Seed Tier • Night Sky & Scientific Inquiry",
+                title: "2. The Seed: Moon, Stars & Watchers",
+                icon: "🌙",
+                subject: "Moonlight, Distant Stars, Motion & Evidence",
+                characterId: "svg-kekeno",
+                questions: [
+                    {
+                        conceptId: 6,
+                        instruction: "Observing a bright full Moon rising over Otago Harbour, a classmate thinks it glows independently. What actually makes the Moon shine brightly at night?",
+                        visualHTML: `<div class="text-7xl">🌙</div>`,
+                        options: [
+                            "Its dusty rocky surface reflects sunlight toward Earth, with phases shifting as viewing angles change.",
+                            "Active lava lakes across the Moon's near side emit intense silver light throughout every lunar month.",
+                            "Bright urban streetlights on Earth bounce upward through clouds to illuminate dark lunar highlands."
+                        ],
+                        correctAnswer: "Its dusty rocky surface reflects sunlight toward Earth, with phases shifting as viewing angles change.",
+                        hint: "The Moon is a cool rocky satellite—ask yourself which single star illuminates every planet and moon in our solar system.",
+                        successMsg: "Ka pai! The Moon produces no light of its own; we see reflected sunlight across its monthly orbit."
+                    },
+                    {
+                        conceptId: 7,
+                        instruction: "Looking up from a dark rural campsite, you spot thousands of faint twinkling stars. Why do these massive stars look smaller than our Sun?",
+                        visualHTML: `<div class="text-7xl">✨</div>`,
+                        options: [
+                            "They are giant suns trillions of kilometres away, and moving air makes their pinpoint light twinkle.",
+                            "They are tiny glowing meteors circling smoothly just a few kilometres above Earth's highest clouds.",
+                            "They are small icy moons orbiting Jupiter that only switch on after sunset across the night sky."
+                        ],
+                        correctAnswer: "They are giant suns trillions of kilometres away, and moving air makes their pinpoint light twinkle.",
+                        hint: "Think about perspective: how does a bright lighthouse look from ten metres away versus forty kilometres away?",
+                        successMsg: "Great work! Distant stars are huge suns light-years away, and atmospheric turbulence makes their light twinkle."
+                    },
+                    {
+                        conceptId: 8,
+                        instruction: "Your class interviews two visiting scientists: one examines Taupō volcanic ash layers, and another measures starlight at Takapō. Which scientific fields do they represent?",
+                        visualHTML: `<div class="text-7xl">🧑‍🔬</div>`,
+                        options: [
+                            "Geology investigates Earth's rocks and history, while Astronomy studies stars, planets, and space.",
+                            "Botany investigates volcanic rock strata, while Meteorology tracks the orbits of distant galaxies.",
+                            "Marine Biology covers both fields exclusively because Aotearoa is surrounded by deep ocean waters."
+                        ],
+                        correctAnswer: "Geology investigates Earth's rocks and history, while Astronomy studies stars, planets, and space.",
+                        hint: "Match the scientist studying volcanic rock strata to Earth Science and the scientist measuring starlight to space science.",
+                        successMsg: "Ka pai! Geologists investigate Earth's materials and history, while astronomers study stars, planets, and the universe."
+                    },
+                    {
+                        conceptId: 9,
+                        instruction: "Standing quietly on a hillside, the ground feels completely still beneath your boots. How is Earth actually moving through space right now?",
+                        visualHTML: `<div class="text-7xl">🛰️</div>`,
+                        options: [
+                            "Earth spins on its axis once every 24 hours while orbiting the Sun once every 365.25 days.",
+                            "Earth pauses completely during daylight and only rotates after sunset to bring morning back.",
+                            "Earth drifts smoothly along a straight path away from the Sun without any axial rotation."
+                        ],
+                        correctAnswer: "Earth spins on its axis once every 24 hours while orbiting the Sun once every 365.25 days.",
+                        hint: "We move smoothly along with Earth and its air, so remember both the daily spin and the yearly trip around the Sun.",
+                        successMsg: "Tino pai! Earth constantly completes a 24-hour axial rotation while orbiting the Sun over one solar year."
+                    },
+                    {
+                        conceptId: 10,
+                        instruction: "As a Junior Kaitiaki monitoring your local estuary over four weeks, what makes your field notebook entries genuine scientific observation rather than casual guesswork?",
+                        visualHTML: `<div class="text-7xl">📓</div>`,
+                        options: [
+                            "Recording consistent, measurable data—like tide height, wind, and clouds—so patterns can be verified.",
+                            "Noting only the single stormiest afternoon of the month while ignoring every calm weather reading.",
+                            "Copying a neighbour's quick prediction without visiting the shoreline or taking any measurements."
+                        ],
+                        correctAnswer: "Recording consistent, measurable data—like tide height, wind, and clouds—so patterns can be verified.",
+                        hint: "Science relies on repeatable evidence gathered carefully over time rather than single opinions.",
+                        successMsg: "Awesome! Systematic, measurable observation reveals natural patterns that scientists can test and verify."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                tier: "Sprout Tier • Weather & Orbital Mechanics",
+                title: "3. The Sprout: Seasons, Rain & Wind",
+                icon: "🌧️",
+                subject: "Rotation, Axial Tilt, Precipitation & Pressure",
+                characterId: "svg-kiwi",
+                questions: [
+                    {
+                        conceptId: 11,
+                        instruction: "Residents in Tairāwhiti see the sunrise well before people in Perth, Australia. What causes this regular cycle of daylight and darkness across Earth?",
+                        visualHTML: `<div class="text-7xl">🌅</div>`,
+                        options: [
+                            "Earth rotates eastward on its axis every 24 hours, turning longitudes steadily into and out of sunlight.",
+                            "The Sun circles rapidly around a stationary Earth from east to west once every 24-hour period.",
+                            "Dense ocean cloud banks shield exactly half the planet from sunlight on a strict daily schedule."
+                        ],
+                        correctAnswer: "Earth rotates eastward on its axis every 24 hours, turning longitudes steadily into and out of sunlight.",
+                        hint: "Picture spinning a globe beside a lamp: the lamp stays put while different countries turn toward the light.",
+                        successMsg: "Ka pai! Earth's eastward axial rotation brings eastern regions like Tairāwhiti into sunlight first each morning."
+                    },
+                    {
+                        conceptId: 12,
+                        instruction: "In July, Aotearoa experiences crisp winter days while Europe enjoys warm summer sunshine. Why does our hemisphere become significantly colder during winter months?",
+                        visualHTML: `<div class="text-7xl">⛄</div>`,
+                        options: [
+                            "Earth's 23.5° axial tilt leans our hemisphere away from the Sun, spreading light over shorter days.",
+                            "Earth travels millions of kilometres farther from the Sun in July, freezing every continent at once.",
+                            "The Sun reduces its core nuclear fusion output for three months during every Southern winter season."
+                        ],
+                        correctAnswer: "Earth's 23.5° axial tilt leans our hemisphere away from the Sun, spreading light over shorter days.",
+                        hint: "Notice that Europe has summer at the exact same moment we have winter—so distance from the Sun cannot explain opposite seasons.",
+                        successMsg: "Tino pai! Earth's 23.5° axial tilt changes sunlight angle and day length, creating opposite seasons in each hemisphere."
+                    },
+                    {
+                        conceptId: 13,
+                        instruction: "Warm moist air blows off the Tasman Sea and climbs over coastal hills, soon bringing steady rain. What physical change forms those rainclouds?",
+                        visualHTML: `<div class="text-7xl">🌧️</div>`,
+                        options: [
+                            "Rising air cools so invisible water vapour condenses into droplets that merge until gravity pulls them down.",
+                            "Mountain forests pump liquid stream water directly upward through invisible air channels into the sky.",
+                            "Ocean salt evaporates into dry white crystals that melt into fresh rain whenever sunlight strikes them."
+                        ],
+                        correctAnswer: "Rising air cools so invisible water vapour condenses into droplets that merge until gravity pulls them down.",
+                        hint: "Follow the water cycle: what happens to invisible water vapour when warm air rises and cools high in the troposphere?",
+                        successMsg: "Awesome! Cooling air triggers condensation, forming cloud droplets that grow heavy enough to fall as precipitation."
+                    },
+                    {
+                        conceptId: 14,
+                        instruction: "Checking a winter weather report for Mount Ruapehu, you notice heavy snow falling instead of rain. How do intricate six-sided snowflakes actually form?",
+                        visualHTML: `<div class="text-7xl">❄️</div>`,
+                        options: [
+                            "Inside sub-freezing clouds, water vapour crystallizes directly around tiny dust particles into six-sided ice.",
+                            "Falling liquid raindrops freeze instantaneously only during the final two metres before hitting alpine rock.",
+                            "Strong winter gales shave frozen white sea-foam off Tasman waves and carry those flakes inland onto peaks."
+                        ],
+                        correctAnswer: "Inside sub-freezing clouds, water vapour crystallizes directly around tiny dust particles into six-sided ice.",
+                        hint: "Think about the temperature inside high winter clouds and how water molecules naturally lock into six-sided crystals.",
+                        successMsg: "Ka pai! Snowflakes grow inside freezing clouds as water vapour deposits into six-sided ice crystals around tiny nuclei."
+                    },
+                    {
+                        conceptId: 15,
+                        instruction: "Flying a kite at a coastal reserve, you feel a steady afternoon sea breeze blowing inland. What physical process drives wind across Earth?",
+                        visualHTML: `<div class="text-7xl">🌬️</div>`,
+                        options: [
+                            "Uneven solar heating creates pressure differences, causing air to flow from high-pressure to low-pressure zones.",
+                            "Tall native forests swaying together in coastal valleys push surrounding air forward into strong regional gusts.",
+                            "Earth's magnetic poles pull oxygen molecules swiftly from the South Pole toward the warm equatorial coastline."
+                        ],
+                        correctAnswer: "Uneven solar heating creates pressure differences, causing air to flow from high-pressure to low-pressure zones.",
+                        hint: "Land warms faster than water in sunlight, causing warm air to rise—which way does cooler, higher-pressure air move to replace it?",
+                        successMsg: "Great work! Wind is air moving from higher to lower atmospheric pressure due to uneven heating of Earth's surface."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                tier: "Sprout Tier • Dynamic Earth Forces",
+                title: "4. The Sprout: Tides, Peaks & Quakes",
+                icon: "🌋",
+                subject: "Lunar Gravity, Orogeny, Volcanism & Faults",
+                characterId: "svg-kereru",
+                questions: [
+                    {
+                        conceptId: 16,
+                        instruction: "Planning a safe rock-pool survey at low tide in Nelson, you check the tide chart. What primary force drives Earth's daily tidal cycles?",
+                        visualHTML: `<div class="text-7xl">🌊</div>`,
+                        options: [
+                            "The Moon's gravitational pull, aided by the Sun, creates ocean bulges that Earth rotates beneath each day.",
+                            "Steady westerly winds pile coastal seawater high onto sandy beaches and pull it back every six hours.",
+                            "Deep-ocean earthquakes steadily lift and drop the Pacific seafloor twice during every 24-hour cycle."
+                        ],
+                        correctAnswer: "The Moon's gravitational pull, aided by the Sun, creates ocean bulges that Earth rotates beneath each day.",
+                        hint: "Consider Earth's closest celestial neighbour and the gravitational force it exerts on fluid oceans as Earth spins.",
+                        successMsg: "Tino pai! As Earth rotates beneath tidal bulges created mainly by the Moon's gravity, coastlines experience regular high and low tides."
+                    },
+                    {
+                        conceptId: 17,
+                        instruction: "Looking across Kā Tiritiri o te Moana, you marvel at alpine peaks rising over 3,000 m. What geological process built this dramatic mountain range?",
+                        visualHTML: `<div class="text-7xl">⛰️</div>`,
+                        options: [
+                            "Slow collision of the Pacific and Australian plates crumpled and uplifted crust over millions of years.",
+                            "Ancient floodwaters stacked loose river boulders into steep alpine ridges during a single stormy century.",
+                            "Repeated meteorite impacts excavated tall rocky ridges around circular basins across the South Island."
+                        ],
+                        correctAnswer: "Slow collision of the Pacific and Australian plates crumpled and uplifted crust over millions of years.",
+                        hint: "Think about what happens to rock layers when two massive tectonic plates push slowly against each other for millions of years.",
+                        successMsg: "Ka pai! Convergent tectonic plate collision uplifts Kā Tiritiri o te Moana, balanced over time by wind, rain, and glacial erosion."
+                    },
+                    {
+                        conceptId: 18,
+                        instruction: "Studying Taranaki Maunga and Whakaari on a geological hazard map, you trace where molten rock reaches the surface. What precisely defines a volcano?",
+                        visualHTML: `<div class="text-7xl">🌋</div>`,
+                        options: [
+                            "A crustal vent or rupture where buoyant magma, volcanic gases, and ash escape from underground chambers.",
+                            "A steep alpine peak that ignites internally whenever dry summer lightning strikes tussock grasslands.",
+                            "An underground limestone cave filled purely with boiling rainwater warmed by midday summer sunshine."
+                        ],
+                        correctAnswer: "A crustal vent or rupture where buoyant magma, volcanic gases, and ash escape from underground chambers.",
+                        hint: "Focus on what rises through fractures in Earth's crust from hot reservoirs deep underground.",
+                        successMsg: "Awesome! Volcanoes are openings in Earth's crust that vent molten magma, gases, and ash from underground chambers."
+                    },
+                    {
+                        conceptId: 19,
+                        instruction: "Examining dark basalt rock on Auckland's volcanic cones, your teacher compares magma and lava. What is the exact scientific difference between them?",
+                        visualHTML: `<div class="text-7xl">🔥</div>`,
+                        options: [
+                            "Magma is molten rock beneath Earth's surface; once it erupts onto the surface to flow or cool, it is lava.",
+                            "Magma is solid ash drifting inside storm clouds, whereas lava is liquid iron flowing from Earth's core.",
+                            "Magma is cold underground mineral water, whereas lava is superheated coastal sand melted by lightning."
+                        ],
+                        correctAnswer: "Magma is molten rock beneath Earth's surface; once it erupts onto the surface to flow or cool, it is lava.",
+                        hint: "Both are molten silicate rock—the name changes depending on whether it is still underground or has reached the surface.",
+                        successMsg: "Tino pai! Underground molten rock is magma; once erupted onto Earth's surface, it becomes lava and cools into igneous rock."
+                    },
+                    {
+                        conceptId: 20,
+                        instruction: "After practising Drop, Cover, Hold during an Aotearoa earthquake drill, you investigate why the ground suddenly shakes. What triggers most tectonic earthquakes?",
+                        visualHTML: `<div class="text-7xl">〰️</div>`,
+                        options: [
+                            "Stress builds along locked tectonic fault lines until rock suddenly slips, releasing seismic energy waves.",
+                            "Enormous underground air caverns collapse instantaneously whenever surface air pressure falls rapidly.",
+                            "Heavy spring ocean tides strike coastal cliffs hard enough to rattle inland alpine mountain ranges."
+                        ],
+                        correctAnswer: "Stress builds along locked tectonic fault lines until rock suddenly slips, releasing seismic energy waves.",
+                        hint: "Imagine bending a wooden ruler slowly until it snaps—how does stored elastic strain release along a locked fault?",
+                        successMsg: "Ka pai! When locked rocks along a fault suddenly slip, stored tectonic energy radiates outward as seismic waves."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                tier: "Sprout Tier • Fossils, Soils & Solar System",
+                title: "5. The Sprout: Fossils & Solar System",
+                icon: "🪐",
+                subject: "Fossils, Living Soil, Planets & Asteroids",
+                characterId: "svg-kea",
+                questions: [
+                    {
+                        conceptId: 21,
+                        instruction: "Hiking through inland Waitaki limestone hills, you discover fossilized marine shells high above sea level. What do fossils in sedimentary rock reveal?",
+                        visualHTML: `<div class="text-7xl">🦕</div>`,
+                        options: [
+                            "Mineralized traces of ancient life proving these rocks formed on an old seafloor before tectonic uplift.",
+                            "Evidence that modern coastal seabirds carried heavy limestone shells dozens of kilometres inland.",
+                            "Proof that limestone naturally grows shell-shaped mineral crystals without any living organisms."
+                        ],
+                        correctAnswer: "Mineralized traces of ancient life proving these rocks formed on an old seafloor before tectonic uplift.",
+                        hint: "Connect marine shells buried in layered rock with how tectonic forces slowly lift old seafloors into hills.",
+                        successMsg: "Awesome! Fossils preserve evidence of ancient ecosystems and prove how dramatically Earth's landscapes change over time."
+                    },
+                    {
+                        conceptId: 22,
+                        instruction: "Restoring native bush with your kura, you inspect rich dark topsoil teeming with earthworms. Why is healthy soil far more than crushed rock?",
+                        visualHTML: `<div class="text-7xl">🌱</div>`,
+                        options: [
+                            "It is a living blend of weathered minerals, organic humus, moisture, air, and nutrient-cycling decomposers.",
+                            "It consists solely of sterile brown rock dust acting only as a heavy anchor to hold tree roots upright.",
+                            "It forms instantaneously whenever cool autumn rain washes across freshly cooled volcanic basalt lava."
+                        ],
+                        correctAnswer: "It is a living blend of weathered minerals, organic humus, moisture, air, and nutrient-cycling decomposers.",
+                        hint: "Think about what living organisms, decaying leaves, air spaces, and minerals contribute to plant nutrition.",
+                        successMsg: "Ka pai! Living soil blends weathered rock, organic matter, moisture, and decomposers to sustain terrestrial food webs."
+                    },
+                    {
+                        conceptId: 23,
+                        instruction: "Building a scale model of our Solar System across the school field, what invisible force keeps all eight planets bound to the Sun?",
+                        visualHTML: `<div class="text-7xl">☀️</div>`,
+                        options: [
+                            "The Sun's immense gravitational pull holds the entire planetary family in elliptical orbits around it.",
+                            "Invisible magnetic tracks stretching outward from the Sun lock each planet into a fixed circular rail.",
+                            "Constant solar wind pushes every planet inward from deep space so none can ever drift away from home."
+                        ],
+                        correctAnswer: "The Sun's immense gravitational pull holds the entire planetary family in elliptical orbits around it.",
+                        hint: "The Sun contains over 99% of the Solar System's mass—which force grows stronger with greater mass?",
+                        successMsg: "Tino pai! The Sun's massive gravity anchors the Solar System, balancing each planet's forward motion into a stable orbit."
+                    },
+                    {
+                        conceptId: 24,
+                        instruction: "Comparing rocky Mars and ringed Saturn on an observatory chart, both are classified as planets despite looking completely different. What defines a planet?",
+                        visualHTML: `<div class="text-7xl">🪐</div>`,
+                        options: [
+                            "A massive body orbiting a star, rounded by gravity, that has cleared most debris along its orbital path.",
+                            "Any space object built exclusively of solid silicate rock with at least one liquid water surface ocean.",
+                            "A glowing ball of fusing hydrogen gas that generates its own light while orbiting a much larger moon."
+                        ],
+                        correctAnswer: "A massive body orbiting a star, rounded by gravity, that has cleared most debris along its orbital path.",
+                        hint: "Remember that both rocky worlds like Earth and gas giants like Saturn count as planets—focus on orbit, roundness, and clearing their path.",
+                        successMsg: "Great work! Planets can be rocky or gaseous, but all orbit a star, are gravity-rounded, and dominate their orbital zone."
+                    },
+                    {
+                        conceptId: 25,
+                        instruction: "Tracking a rugged rocky body orbiting between Mars and Jupiter on an astronomy app, your class identifies an asteroid. What are asteroids?",
+                        visualHTML: `<div class="text-7xl">☄️</div>`,
+                        options: [
+                            "Rocky and metallic remnants from the early Solar System's birth that never merged into a full planet.",
+                            "Broken fragments of frozen ice-clouds blown outward from Earth's upper stratosphere during storms.",
+                            "Miniature burnt-out stars drifting slowly through the dark voids between neighbouring spiral galaxies."
+                        ],
+                        correctAnswer: "Rocky and metallic remnants from the early Solar System's birth that never merged into a full planet.",
+                        hint: "Think about leftover building bricks from 4.5 billion years ago when planets were accreting around the young Sun.",
+                        successMsg: "Ka pai! Asteroids are ancient rocky and metallic remnants from the birth of our Solar System."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                tier: "Sprout Tier • Observing Sky & Landscapes",
+                title: "6. The Sprout: Comets, Scopes & Rivers",
+                icon: "🔭",
+                subject: "Comets, Telescopes, Constellations & Erosion",
+                characterId: "svg-whio",
+                questions: [
+                    {
+                        conceptId: 26,
+                        instruction: "Spotting a bright comet through binoculars before dawn, you notice a long luminous tail stretching across space. What creates a comet's glowing tail?",
+                        visualHTML: `<div class="text-7xl">🌠</div>`,
+                        options: [
+                            "Near the Sun, solar heat vaporizes icy gases and dust, which solar wind pushes away from the Sun.",
+                            "Friction against dense outer-space air sets the solid rocky comet burning brightly like a match.",
+                            "The zooming comet drops a long trail of liquid water droplets that reflect pale lunar moonlight."
+                        ],
+                        correctAnswer: "Near the Sun, solar heat vaporizes icy gases and dust, which solar wind pushes away from the Sun.",
+                        hint: "Outer space is a near-vacuum with no air friction—think about what solar warmth and solar wind do to an icy body.",
+                        successMsg: "Tino pai! Solar heating sublimates a comet's ice into gas and dust, creating a tail that always points away from the Sun."
+                    },
+                    {
+                        conceptId: 27,
+                        instruction: "Visiting Mount John Observatory near Takapō, you inspect wide curved mirrors inside the domes. How does an astronomical telescope reveal faint distant worlds?",
+                        visualHTML: `<div class="text-7xl">🔭</div>`,
+                        options: [
+                            "Wide lenses or curved mirrors gather far more faint light than human eyes and focus a clear image.",
+                            "An invisible laser shoots out to light up dark distant planets before the camera takes a snapshot.",
+                            "Strong magnets inside the metal tube accelerate dim starlight faster than light toward the lens."
+                        ],
+                        correctAnswer: "Wide lenses or curved mirrors gather far more faint light than human eyes and focus a clear image.",
+                        hint: "Think of a telescope's wide mirror or lens like a giant light bucket gathering dim photons from distant objects.",
+                        successMsg: "Awesome! Telescopes gather abundant faint light with wide optics and focus it so astronomers can study distant worlds."
+                    },
+                    {
+                        conceptId: 28,
+                        instruction: "Tracing Matariki and Te Waka o Tamarereti across a winter sky, do all stars in a constellation sit at the exact same distance?",
+                        visualHTML: `<div class="text-7xl">✨</div>`,
+                        options: [
+                            "No—constellations are apparent patterns viewed from Earth, while their stars lie at vastly different depths.",
+                            "Yes—every star in a constellation is fixed onto the same invisible crystal sphere surrounding Earth.",
+                            "Yes—stars can only form a visible constellation when they orbit tightly side by side in deep space."
+                        ],
+                        correctAnswer: "No—constellations are apparent patterns viewed from Earth, while their stars lie at vastly different depths.",
+                        hint: "From Earth, two stars along a similar line of sight can look side by side even when one sits hundreds of light-years farther.",
+                        successMsg: "Ka pai! Constellations are sky-mapping patterns from our viewpoint, helping navigators and stargazers orient themselves."
+                    },
+                    {
+                        conceptId: 29,
+                        instruction: "Before a weekend tramp in Fiordland, your leader reviews MetService satellite loops and pressure charts. How do meteorologists forecast tomorrow's weather accurately?",
+                        visualHTML: `<div class="text-7xl">🌦️</div>`,
+                        options: [
+                            "By combining satellite images, air-pressure sensors, wind readings, and physics-based computer models.",
+                            "By checking last year's exact calendar date, because regional weather repeats identically every year.",
+                            "By recording underground seismic tremors to predict exactly when rainclouds will reach coastal towns."
+                        ],
+                        correctAnswer: "By combining satellite images, air-pressure sensors, wind readings, and physics-based computer models.",
+                        hint: "Modern weather forecasting tracks real-time atmospheric measurements and simulates how air masses will move next.",
+                        successMsg: "Great work! Meteorologists analyse live atmospheric data and computer simulations to predict short-term weather shifts."
+                    },
+                    {
+                        conceptId: 30,
+                        instruction: "Standing beside a deep gorge carved by a braided South Island river, you examine smooth stones. How can flowing water carve solid bedrock?",
+                        visualHTML: `<div class="text-7xl">🏞️</div>`,
+                        options: [
+                            "Over millennia, rushing water drags gritty sand and cobbles that abrade bedrock and carry sediment away.",
+                            "Fresh alpine river water contains strong natural acids that dissolve solid granite in a single day.",
+                            "Rivers can only flow through pre-existing earthquake cracks and never wear away solid rock surfaces."
+                        ],
+                        correctAnswer: "Over millennia, rushing water drags gritty sand and cobbles that abrade bedrock and carry sediment away.",
+                        hint: "Picture sandpaper rubbing wood thousands of times—what happens when rushing river water drags gritty sediment across bedrock for ages?",
+                        successMsg: "Tino pai! Fluvial erosion steadily wears down rock, smooths cobbles, and sculpts entire valleys over geological time."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                tier: "Stem Tier • Interior & Tectonic Systems",
+                title: "7. The Stem: Inside Planet Earth",
+                icon: "🧩",
+                subject: "Crust, Mantle, Core, Plates & Glaciers",
+                characterId: "svg-tui",
+                questions: [
+                    {
+                        conceptId: 31,
+                        instruction: "Comparing a cross-section of Earth to an apple, your class measures Earth's crust. How does crustal thickness compare to the planet's full radius?",
+                        visualHTML: `<div class="text-7xl">🍎</div>`,
+                        options: [
+                            "It is a thin solid skin—only 5 to 70 km thick—forming less than one percent of Earth's 6,371 km depth.",
+                            "It extends halfway down to Earth's centre, making up more than half of the planet's entire rock volume.",
+                            "It exists only beneath dry continents, while deep ocean basins rest directly atop the molten iron core."
+                        ],
+                        correctAnswer: "It is a thin solid skin—only 5 to 70 km thick—forming less than one percent of Earth's 6,371 km depth.",
+                        hint: "Think about how thin an apple's skin is compared to the whole fruit—Earth's crust is even thinner in proportion.",
+                        successMsg: "Ka pai! Earth's oceanic and continental crust forms a razor-thin rigid skin compared to Earth's 6,371 km radius."
+                    },
+                    {
+                        conceptId: 32,
+                        instruction: "Beneath the rigid crust lies Earth's thickest layer—the mantle. Although mantle rock is mostly solid, how does it drive tectonic plates above?",
+                        visualHTML: `<div class="text-7xl">🍯</div>`,
+                        options: [
+                            "Under extreme heat and pressure, ductile mantle rock slowly convects, dragging tectonic plates above it.",
+                            "It forms a hollow underground cavern where rushing ocean currents push continental slabs side to side.",
+                            "It remains permanently frozen rigid and never transfers internal planetary heat upward toward the crust."
+                        ],
+                        correctAnswer: "Under extreme heat and pressure, ductile mantle rock slowly convects, dragging tectonic plates above it.",
+                        hint: "Think of warm putty or convection currents in heated soup—hotter material slowly rises while cooler denser material sinks.",
+                        successMsg: "Awesome! Slow thermal convection inside Earth's superheated mantle transfers internal heat and drives plate tectonics."
+                    },
+                    {
+                        conceptId: 33,
+                        instruction: "Geophysicists track seismic waves passing straight through Earth's centre to map its core. What is Earth's innermost core actually made of?",
+                        visualHTML: `<div class="text-7xl">⚙️</div>`,
+                        options: [
+                            "A superheated solid sphere of dense iron and nickel, squeezed solid by immense pressure inside a liquid shell.",
+                            "A giant frozen sphere of compressed ice kept permanently cold because sunlight never reaches deep underground.",
+                            "A buoyant pocket of trapped volcanic steam floating freely inside a hollow cavity below Earth's lower mantle."
+                        ],
+                        correctAnswer: "A superheated solid sphere of dense iron and nickel, squeezed solid by immense pressure inside a liquid shell.",
+                        hint: "Dense heavy metals sank to Earth's centre when the planet formed, and immense pressure squeezes the very centre solid.",
+                        successMsg: "Tino pai! Earth's core consists of a liquid iron-nickel outer core enclosing a superheated, pressure-solid inner metal core."
+                    },
+                    {
+                        conceptId: 34,
+                        instruction: "Tracing the Alpine Fault down Te Waipounamu, you see where two massive crustal slabs grind past each other. What are these slabs called?",
+                        visualHTML: `<div class="text-7xl">🧩</div>`,
+                        options: [
+                            "Tectonic plates—interlocking slabs of lithosphere whose slow collisions and sliding reshape continents.",
+                            "Continental glaciers—thick sheets of coastal sea-ice drifting slowly across the South Pacific Ocean.",
+                            "Sedimentary strata—thin loose soil layers blown rapidly across alpine valleys by strong winter gales."
+                        ],
+                        correctAnswer: "Tectonic plates—interlocking slabs of lithosphere whose slow collisions and sliding reshape continents.",
+                        hint: "Earth's brittle lithosphere is fractured into giant interlocking puzzle pieces that move a few centimetres every year.",
+                        successMsg: "Ka pai! Tectonic plates move slowly along convergent, divergent, and transform boundaries, shaping Aotearoa's dramatic geology."
+                    },
+                    {
+                        conceptId: 35,
+                        instruction: "Comparing historic photos of Kā Roimata o Hine Hukatere retreating up its valley, what is a glacier and how does it sculpt mountains?",
+                        visualHTML: `<div class="text-7xl">🏔️</div>`,
+                        options: [
+                            "Compacted snow turned to heavy ice creeps downhill under gravity, grinding bedrock into U-shaped valleys.",
+                            "A shallow mountain stream freezes completely solid overnight and melts back into liquid every afternoon.",
+                            "A deep drift of white volcanic ash blown onto alpine ridges slowly slides down during summer rainstorms."
+                        ],
+                        correctAnswer: "Compacted snow turned to heavy ice creeps downhill under gravity, grinding bedrock into U-shaped valleys.",
+                        hint: "When years of unmelted snow compress into thick heavy ice on a slope, gravity makes the entire ice mass creep downhill.",
+                        successMsg: "Great work! Glaciers flow slowly under their own weight, carrying trapped rocks that grind steep U-shaped valleys."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                tier: "Stem Tier • Atmosphere, Climate & Galaxies",
+                title: "8. The Stem: Sky Layers & Galaxies",
+                icon: "🌌",
+                subject: "Atmosphere, Ozone, Climate & Milky Way",
+                characterId: "svg-ruru",
+                questions: [
+                    {
+                        conceptId: 36,
+                        instruction: "Passenger jets cruise near the top of the troposphere to avoid turbulent storm clouds below. Why do scientists divide Earth's atmosphere into five layers?",
+                        visualHTML: `<div class="text-7xl">🧣</div>`,
+                        options: [
+                            "Each layer—from troposphere to exosphere—has distinct temperature trends, density, and protective roles.",
+                            "Solid invisible glass ceilings separate five totally different gases that never mix or touch each other.",
+                            "Only the lowest one kilometre holds air molecules, whereas the upper four layers hold liquid ocean mist."
+                        ],
+                        correctAnswer: "Each layer—from troposphere to exosphere—has distinct temperature trends, density, and protective roles.",
+                        hint: "Think about how temperature, air pressure, and phenomena like weather, ozone absorption, and meteors change with altitude.",
+                        successMsg: "Ka pai! Earth's five atmospheric layers differ in temperature and density, with almost all weather happening in the troposphere."
+                    },
+                    {
+                        conceptId: 37,
+                        instruction: "On a clear Aotearoa summer afternoon, the UV index climbs very high even in a cool breeze. Which atmospheric layer absorbs most harmful UV radiation?",
+                        visualHTML: `<div class="text-7xl">🕶️</div>`,
+                        options: [
+                            "The stratospheric ozone layer, where O3 molecules absorb most high-energy UV rays before reaching land.",
+                            "Low coastal sea-fog, whose tiny water droplets reflect all invisible UV rays straight back to the Moon.",
+                            "Natural nitrogen gas stored inside garden topsoil, which cancels incoming sunlight every sunny midday."
+                        ],
+                        correctAnswer: "The stratospheric ozone layer, where O3 molecules absorb most high-energy UV rays before reaching land.",
+                        hint: "Locate the special tri-oxygen shield high in the stratosphere that filters high-energy ultraviolet light.",
+                        successMsg: "Tino pai! The stratospheric ozone layer absorbs dangerous UV radiation—and wearing sunblock and hats protects us on high-UV days."
+                    },
+                    {
+                        conceptId: 38,
+                        instruction: "During an unusually chilly spring week, someone argues global climate cannot be warming. How do Earth scientists clearly distinguish weather from long-term climate?",
+                        visualHTML: `<div class="text-7xl">🧥</div>`,
+                        options: [
+                            "Weather describes short-term daily atmospheric conditions, whereas climate measures 30+ year averages.",
+                            "Weather applies strictly to wet coastal towns, whereas climate applies strictly to dry inland deserts.",
+                            "Weather is driven entirely by lunar tides, whereas climate is controlled solely by volcanic eruptions."
+                        ],
+                        correctAnswer: "Weather describes short-term daily atmospheric conditions, whereas climate measures 30+ year averages.",
+                        hint: "Compare a single day's outfit with your entire multi-season wardrobe—one is short-term, the other is a decades-long pattern.",
+                        successMsg: "Awesome! Weather changes hour by hour, while climate tracks multi-decade trends—so one cold week does not disprove warming."
+                    },
+                    {
+                        conceptId: 39,
+                        instruction: "Inspecting a deep-space image from the James Webb Space Telescope, you see thousands of glowing spirals and ovals. What exactly is a galaxy?",
+                        visualHTML: `<div class="text-7xl">🌀</div>`,
+                        options: [
+                            "A colossal gravitationally bound system containing billions of stars, nebulae, planets, and dark matter.",
+                            "A compact cluster of roughly ten rocky asteroids orbiting closely just outside Neptune's distant path.",
+                            "A colourful cloud drifting through Earth's upper atmosphere lit briefly from inside by summer lightning."
+                        ],
+                        correctAnswer: "A colossal gravitationally bound system containing billions of stars, nebulae, planets, and dark matter.",
+                        hint: "Scale up far beyond a single solar system—what massive cosmic structure holds billions of stars together through gravity?",
+                        successMsg: "Ka pai! Galaxies are vast gravitational cities of billions of stars, gas, dust, and dark matter spanning thousands of light-years."
+                    },
+                    {
+                        conceptId: 40,
+                        instruction: "Standing beneath Aoraki Mackenzie's Dark Sky Reserve, you observe a luminous hazy band of starlight arching overhead. What cosmic structure are you viewing?",
+                        visualHTML: `<div class="text-7xl">🌌</div>`,
+                        options: [
+                            "The Milky Way—our barred spiral galaxy—viewed edge-on from our position inside one of its spiral arms.",
+                            "A narrow ribbon of high-altitude cirrus ice clouds reflecting bright artificial light from distant towns.",
+                            "The glowing silicate dust trail left behind along the Moon's monthly orbital path around planet Earth."
+                        ],
+                        correctAnswer: "The Milky Way—our barred spiral galaxy—viewed edge-on from our position inside one of its spiral arms.",
+                        hint: "Imagine sitting inside a flat spinning disc of billions of stars and looking sideways through the crowded plane of the disc.",
+                        successMsg: "Tino pai! Because our Solar System sits inside the Milky Way's disc, looking along its plane reveals a dense band of starlight."
+                    }
+                ]
+            },
+            {
+                id: 9,
+                tier: "Stem Tier • Shields, Auroras & Deep Time",
+                title: "9. The Stem: Shields & Deep Time",
+                icon: "🌈",
+                subject: "Eclipses, Magnetosphere, Auroras & Systems",
+                characterId: "svg-takahe",
+                questions: [
+                    {
+                        conceptId: 41,
+                        instruction: "Wearing certified eclipse glasses during a solar eclipse, you watch daylight dim as a dark disc covers the Sun. What creates a solar eclipse?",
+                        visualHTML: `<div class="text-7xl">🌑</div>`,
+                        options: [
+                            "The New Moon aligns directly between Sun and Earth, casting a focused shadow along a narrow Earth path.",
+                            "Earth moves directly between the Sun and Mars, cutting off sunlight across the entire inner Solar System.",
+                            "A dense volcanic ash cloud drifts upward and blocks sunlight simultaneously across every continent."
+                        ],
+                        correctAnswer: "The New Moon aligns directly between Sun and Earth, casting a focused shadow along a narrow Earth path.",
+                        hint: "Trace the straight line of three bodies: which object orbits Earth and can sit directly in front of the Sun to cast a shadow on us?",
+                        successMsg: "Ka pai! During a solar eclipse, the Moon aligns precisely between Sun and Earth, casting its shadow across our planet."
+                    },
+                    {
+                        conceptId: 42,
+                        instruction: "The Sun streams charged solar-wind particles across space that could gradually strip planetary atmospheres away. What shields Earth from most of this radiation?",
+                        visualHTML: `<div class="text-7xl">🛡️</div>`,
+                        options: [
+                            "Earth's geomagnetic field—driven by churning liquid iron in the outer core—forms a protective magnetosphere.",
+                            "The Moon stays parked directly in front of the Sun like a permanent umbrella blocking all solar particles.",
+                            "Tall alpine mountain ranges like the Southern Alps bounce charged solar radiation back into outer space."
+                        ],
+                        correctAnswer: "Earth's geomagnetic field—driven by churning liquid iron in the outer core—forms a protective magnetosphere.",
+                        hint: "Connect the moving molten iron in Earth's outer core with the invisible magnetic bubble that also guides a hiker's compass.",
+                        successMsg: "Awesome! Earth's liquid iron outer core acts as a geodynamo, generating a magnetosphere that deflects harmful solar wind."
+                    },
+                    {
+                        conceptId: 43,
+                        instruction: "Stargazing from Rakiura during a strong solar storm, you spot shimmering green and crimson curtains overhead. What physical process causes the Aurora Australis?",
+                        visualHTML: `<div class="text-7xl">🌈</div>`,
+                        options: [
+                            "Solar-wind particles guided by Earth's magnetic field strike upper-air oxygen and nitrogen, making them glow.",
+                            "Bright moonlight refracts through icy Antarctic clouds and reflects upward off the Southern Ocean at night.",
+                            "Coastal radio masts in Southland project coloured light beams onto the ozone layer during winter evenings."
+                        ],
+                        correctAnswer: "Solar-wind particles guided by Earth's magnetic field strike upper-air oxygen and nitrogen, making them glow.",
+                        hint: "Follow charged solar particles funnelled along magnetic field lines toward the poles until they strike high atmospheric gases.",
+                        successMsg: "Tino pai! Auroras glow when energized solar particles guided toward Earth's poles excite oxygen and nitrogen atoms high in the sky."
+                    },
+                    {
+                        conceptId: 44,
+                        instruction: "Geologists date ancient rocks and meteorites to reconstruct Earth's timeline. Roughly how old is Earth, and how does human history compare to deep time?",
+                        visualHTML: `<div class="text-7xl">⏳</div>`,
+                        options: [
+                            "Earth is about 4.5 billion years old, and human history occupies only a tiny fraction at its very end.",
+                            "Earth formed roughly 10,000 years ago, just a few centuries before the earliest human farming towns.",
+                            "Earth and the earliest non-avian dinosaurs both formed together only a couple of million years ago."
+                        ],
+                        correctAnswer: "Earth is about 4.5 billion years old, and human history occupies only a tiny fraction at its very end.",
+                        hint: "Think in billions rather than thousands—radiometric dating of ancient minerals and meteorites reveals an immense planetary history.",
+                        successMsg: "Ka pai! At 4.5 billion years old, Earth's geological deep time dwarfs human history, explaining how slow forces build continents."
+                    },
+                    {
+                        conceptId: 45,
+                        instruction: "During an El Niño year, warmer Pacific sea temperatures shift jet streams and bring drier weather to eastern Aotearoa. What does this demonstrate?",
+                        visualHTML: `<div class="text-7xl">🤝</div>`,
+                        options: [
+                            "Oceans, atmosphere, land, and living ecosystems form one interconnected system where shifts ripple across spheres.",
+                            "Ocean temperature changes stay strictly underwater and never influence continental rainfall or regional winds.",
+                            "Only terrestrial native forests regulate regional climate while deep oceans remain passive water basins."
+                        ],
+                        correctAnswer: "Oceans, atmosphere, land, and living ecosystems form one interconnected system where shifts ripple across spheres.",
+                        hint: "Notice how heat in the hydrosphere (ocean) alters wind in the atmosphere and rainfall on the geosphere and biosphere.",
+                        successMsg: "Great work! Earth operates as an interconnected system—energy and matter constantly flow between oceans, air, land, and living things."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                tier: "Bloom Tier • Applied Field Leadership",
+                title: "10. The Bloom: Junior Kaitiaki Explorer",
+                icon: "🚀",
+                subject: "Field Geology, Moon Craters, Storms & Care",
+                characterId: "svg-piwakawaka",
+                questions: [
+                    {
+                        conceptId: 46,
+                        instruction: "Surveying a braided river, you compare a sharp mountainside rock fragment with a smooth rounded river cobble. What does the cobble's rounded shape indicate?",
+                        visualHTML: `<div class="text-7xl">🪨</div>`,
+                        options: [
+                            "It tumbled far downstream, where repeated collisions in flowing water wore its sharp edges smooth by abrasion.",
+                            "It erupted freshly from a hidden underground volcano beneath that exact riverbend only a few minutes earlier.",
+                            "Native freshwater fish steadily nibbled away every jagged corner of the hard greywacke stone over one summer."
+                        ],
+                        correctAnswer: "It tumbled far downstream, where repeated collisions in flowing water wore its sharp edges smooth by abrasion.",
+                        hint: "Use shape as a clue to travel history: sharp rocks broke recently nearby, whereas smooth stones have endured long river transport.",
+                        successMsg: "Ka pai! Geologists read rock shape, grain size, and texture like clues to reconstruct ancient rivers and mountain history."
+                    },
+                    {
+                        conceptId: 47,
+                        instruction: "Aiming a backyard telescope along the Moon's shadow line, you see sharp-rimmed impact craters everywhere. Why are craters far better preserved on the Moon?",
+                        visualHTML: `<div class="text-7xl">🌕</div>`,
+                        options: [
+                            "Without wind, rain, or plate tectonics, ancient asteroid craters on the Moon are not erased by erosion.",
+                            "Earth's thick atmosphere has prevented every single meteorite from reaching the ground for 4.5 billion years.",
+                            "Lunar bedrock consists entirely of indestructible diamond crystals that can never crack or weather away."
+                        ],
+                        correctAnswer: "Without wind, rain, or plate tectonics, ancient asteroid craters on the Moon are not erased by erosion.",
+                        hint: "Ask yourself what Earth has—weathering, rivers, oceans, and shifting tectonic plates—that steadily erases old impact scars.",
+                        successMsg: "Tino pai! Without an atmosphere, water erosion, or plate tectonics, the Moon acts as a time capsule of early Solar System impacts."
+                    },
+                    {
+                        conceptId: 48,
+                        instruction: "A dramatic afternoon thunderstorm rolls across your valley with bright lightning and booming thunder. What creates thunder, and why are thunderstorms ecologically valuable?",
+                        visualHTML: `<div class="text-7xl">⛈️</div>`,
+                        options: [
+                            "Lightning superheats air into an expanding shockwave, while storms rebalance sky energy and deliver vital rain.",
+                            "Solid frozen cloud blocks smash together like airborne boulders, creating thunder without electrical discharge.",
+                            "Deep underground fault tremors shoot booming sound waves upward into summer rainclouds to produce thunder."
+                        ],
+                        correctAnswer: "Lightning superheats air into an expanding shockwave, while storms rebalance sky energy and deliver vital rain.",
+                        hint: "Connect the intense heat of a lightning bolt to the sudden expansion of air around it—plus the freshwater ecosystems receive.",
+                        successMsg: "Awesome! Understanding lightning, rapid air expansion, and storm rainfall turns fear into scientific curiosity—while staying safely indoors."
+                    },
+                    {
+                        conceptId: 49,
+                        instruction: "Your community wants to apply Earth and Space science to practise Kaitiakitanga locally. Which pair of actions best protects Papatūānuku and our night sky?",
+                        visualHTML: `<div class="text-7xl">🌿</div>`,
+                        options: [
+                            "Shielding outdoor lights to cut light pollution while restoring native riparian buffers and lowering emissions.",
+                            "Pointing bright unshielded floodlights skyward every night while paving over coastal freshwater wetlands.",
+                            "Removing rare protected fossils from coastal cliffs for private shelves and burning plastics near streams."
+                        ],
+                        correctAnswer: "Shielding outdoor lights to cut light pollution while restoring native riparian buffers and lowering emissions.",
+                        hint: "Combine caring for Earth's climate and waterways with protecting dark skies for nocturnal wildlife like Kākāpō and stargazing.",
+                        successMsg: "Ka pai! Kaitiakitanga connects dark-sky protection, freshwater care, and climate stewardship to safeguard our shared home."
+                    },
+                    {
+                        conceptId: 50,
+                        instruction: "Having investigated 50 Earth and Space mysteries with Kākāpō, how can a 10-to-12-year-old contribute right now to authentic Earth and Space science?",
+                        visualHTML: `<div class="text-7xl">🚀</div>`,
+                        options: [
+                            "By joining citizen-science projects—logging clouds, dark skies, tides, and wildlife—to share real evidence.",
+                            "By waiting patiently until adulthood because young students are never permitted to record scientific data.",
+                            "By memorizing textbook definitions silently indoors without observing nature or asking testable questions."
+                        ],
+                        correctAnswer: "By joining citizen-science projects—logging clouds, dark skies, tides, and wildlife—to share real evidence.",
+                        hint: "Think about how everyday observations uploaded by citizen scientists help astronomers, meteorologists, and conservationists worldwide.",
+                        successMsg: "Tino Pai Rawa Atu! Citizen science empowers curious young Kaitiaki to gather real data and protect our planet and night skies."
+                    }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+         * 5. SAFE DOM HELPERS, CONFETTI, HUB & LEVEL RENDERING (PHASES 1, 7, 8)
+         * ===================================================================== */
+        function mountTemplateSvg(targetEl, templateId) {
+            if (!targetEl) return;
+            targetEl.textContent = '';
+            const tpl = document.getElementById(templateId);
+            if (tpl && tpl.content) {
+                targetEl.appendChild(tpl.content.cloneNode(true));
+            }
+        }
+
+        function burstPounamuConfetti(x, y) {
+            const symbols = ['🌿', '🌍', '🪐', '✨', '☄️', '🌟', '🔭'];
+            for (let i = 0; i < 24; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.className = 'particle text-3xl sm:text-4xl drop-shadow-md';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 75 + Math.random() * 150;
+                particle.style.setProperty('--tx', `calc(-50% + ${Math.cos(angle) * velocity}px)`);
+                particle.style.setProperty('--ty', `calc(-50% + ${Math.sin(angle) * velocity}px)`);
+                particle.style.setProperty('--rot', `${Math.random() * 360}deg`);
+
+                document.body.appendChild(particle);
+                scheduleSafeTimer(() => particle.remove(), 920);
+            }
+        }
+
+        function countMasteredInLevel(level) {
+            return level.questions.reduce((acc, q) => acc + (GameState.masteredConcepts.has(q.conceptId) ? 1 : 0), 0);
+        }
+
+        function updateHubProgressBadge() {
+            const badge = document.getElementById('hub-progress-badge');
+            if (!badge) return;
+            const totalConcepts = levelsData.reduce((sum, lvl) => sum + lvl.questions.length, 0);
+            badge.textContent = `${GameState.masteredConcepts.size} / ${totalConcepts} Concepts • ${GameState.completedLevels.size} / ${levelsData.length} Stages`;
+        }
+
+        function updateQaUnlockButton() {
+            const icon = document.getElementById('qa-unlock-icon');
+            const label = document.getElementById('qa-unlock-label');
+            const btn = document.getElementById('btn-qa-unlock');
+            if (!icon || !label || !btn) return;
+
+            if (GameState.qaUnlockedAll) {
+                icon.textContent = '✅';
+                label.textContent = 'QA Unlock All: ON';
+                btn.classList.remove('bg-amber-100', 'hover:bg-amber-200', 'border-amber-300', 'text-amber-950');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'border-emerald-300', 'text-white');
+            } else {
+                icon.textContent = '🔓';
+                label.textContent = 'QA Unlock All: OFF';
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500', 'border-emerald-300', 'text-white');
+                btn.classList.add('bg-amber-100', 'hover:bg-amber-200', 'border-amber-300', 'text-amber-950');
+            }
+        }
+
+        function renderHub() {
+            updateHubProgressBadge();
+            const container = document.getElementById('map-nodes');
+            if (!container) return;
+            container.textContent = '';
+
+            levelsData.forEach((level) => {
+                const isLocked = !GameState.qaUnlockedAll && level.id > GameState.unlockedLevel;
+                const masteredCount = countMasteredInLevel(level);
+                const isMastered = masteredCount === level.questions.length;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `game-btn p-4 sm:p-5 rounded-3xl border-4 border-white text-left flex items-center gap-3.5 sm:gap-5 w-full ${
+                    isLocked
+                        ? 'bg-slate-200 level-locked text-slate-400'
+                        : 'bg-white hover:bg-emerald-50/90 shadow-lg'
+                }`;
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'text-4xl sm:text-5xl drop-shadow-md shrink-0';
+                iconDiv.textContent = isLocked ? '🔒' : level.icon;
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'flex-1 min-w-0';
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'flex items-center justify-between gap-2';
+
+                const titleEl = document.createElement('div');
+                titleEl.className = 'text-base sm:text-xl text-slate-800 truncate serif-heading pt-0.5';
+                titleEl.textContent = level.title;
+                titleRow.appendChild(titleEl);
+
+                if (!isLocked) {
+                    const pill = document.createElement('span');
+                    pill.className = `shrink-0 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold border ${
+                        isMastered
+                            ? 'bg-amber-100 border-amber-300 text-amber-900'
+                            : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    }`;
+                    pill.textContent = isMastered ? '5/5 Mastered' : `${masteredCount}/5 Briefs`;
+                    titleRow.appendChild(pill);
+                }
+
+                const subjectEl = document.createElement('div');
+                subjectEl.className = `text-xs sm:text-sm font-bold uppercase tracking-wider mt-1 truncate ${
+                    isLocked ? 'text-slate-400' : (isMastered ? 'text-amber-700' : 'text-teal-700')
+                }`;
+                subjectEl.textContent = isLocked ? 'Locked' : level.subject;
+
+                infoDiv.appendChild(titleRow);
+                infoDiv.appendChild(subjectEl);
+                btn.appendChild(iconDiv);
+                btn.appendChild(infoDiv);
+
+                if (!isLocked) {
+                    btn.addEventListener('click', () => loadLevel(level, false));
+                }
+                container.appendChild(btn);
+            });
+        }
+
+        // Phase 7: Mastery-driven star rendering (starts at 0/5 empty on uncompleted stages)
+        function renderLevelStars(level) {
+            const progressContainer = document.getElementById('level-progress');
+            if (!progressContainer || !level) return;
+            progressContainer.textContent = '';
+
+            level.questions.forEach((q) => {
+                const mastered = GameState.masteredConcepts.has(q.conceptId);
+                const star = document.createElement('span');
+                star.textContent = '⭐';
+                star.className = `text-xs sm:text-xl drop-shadow-sm ${
+                    mastered ? 'star-filled text-amber-400' : 'star-empty text-slate-300'
+                }`;
+                star.setAttribute('aria-hidden', 'true');
+                progressContainer.appendChild(star);
+            });
+        }
+
+        function hideFeedbackBanner() {
+            const banner = document.getElementById('feedback-banner');
+            const actionRow = document.getElementById('feedback-action-row');
+            if (banner) {
+                banner.classList.add('hidden');
+                banner.classList.remove('banner-enter', 'tts-active');
+            }
+            if (actionRow) actionRow.classList.add('hidden');
+            GameState.activeFeedbackText = "";
+        }
+
+        function showFeedbackBanner(type, text, isLastQuestion = false) {
+            const banner = document.getElementById('feedback-banner');
+            const iconEl = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const textEl = document.getElementById('feedback-text');
+            const actionRow = document.getElementById('feedback-action-row');
+            const nextLabel = document.getElementById('btn-next-brief-label');
+            if (!banner || !iconEl || !titleEl || !textEl || !actionRow || !nextLabel) return;
+
+            banner.classList.remove(
+                'hidden', 'banner-enter',
+                'bg-amber-50', 'border-amber-400', 'text-amber-950',
+                'bg-emerald-50', 'border-emerald-500', 'text-emerald-950'
+            );
+
+            if (type === 'success') {
+                banner.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-950');
+                iconEl.textContent = '🌟';
+                titleEl.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-0.5 text-emerald-800';
+                titleEl.textContent = 'Schema Takeaway';
+                textEl.className = 'text-sm sm:text-lg font-semibold leading-snug text-emerald-950';
+                textEl.textContent = text;
+                nextLabel.textContent = isLastQuestion ? 'Complete Stage' : 'Next Investigation';
+                actionRow.classList.remove('hidden');
+                GameState.activeFeedbackText = text;
+            } else {
+                banner.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-950');
+                iconEl.textContent = '🧭';
+                titleEl.className = 'text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-0.5 text-amber-800';
+                titleEl.textContent = 'Field Clue';
+                textEl.className = 'text-sm sm:text-lg font-semibold leading-snug text-amber-950';
+                textEl.textContent = text;
+                actionRow.classList.add('hidden');
+                GameState.activeFeedbackText = `Field clue: ${text}`;
+            }
+
+            void banner.offsetWidth;
+            banner.classList.add('banner-enter');
+        }
+
+        function loadLevel(level, isNextQuestion = false) {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+
+            GameState.currentLevelObj = level;
+            GameState.currentScreen = 'level';
+            GameState.isTransitioning = false;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            hideFeedbackBanner();
+
+            if (!isNextQuestion) {
+                GameState.currentQuestionIndex = 0;
+                document.getElementById('screen-hub').classList.replace('slide-in-right', 'slide-out-left');
+                document.getElementById('screen-level').classList.replace('slide-out-right', 'slide-in-right');
+            }
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            renderLevelStars(level);
+
+            document.getElementById('level-tier-badge').textContent = `${level.tier} • Concept #${currentQ.conceptId} (${GameState.currentQuestionIndex + 1} of ${level.questions.length})`;
+            document.getElementById('level-instruction').textContent = currentQ.instruction;
+
+            const visualEl = document.getElementById('level-visual');
+            visualEl.textContent = '';
+            const visualInner = document.createElement('div');
+            visualInner.className = 'text-7xl';
+            // Extract emoji safely from visualHTML
+            const temp = document.createElement('div');
+            temp.innerHTML = currentQ.visualHTML;
+            visualInner.textContent = temp.textContent || level.icon;
+            visualEl.appendChild(visualInner);
+
+            const charEl = document.getElementById('level-character');
+            mountTemplateSvg(charEl, level.characterId);
+            charEl.className = 'w-24 h-24 sm:w-36 sm:h-36 z-10 origin-bottom filter drop-shadow-2xl animate-float';
+
+            // Fisher-Yates shuffle eliminates position bias on every render
+            const optionsContainer = document.getElementById('level-options');
+            optionsContainer.textContent = '';
+            const shuffledOptions = shuffleArray(currentQ.options);
+
+            const pastelPalettes = [
+                'bg-emerald-50 border-emerald-300 text-emerald-950',
+                'bg-teal-50 border-teal-300 text-teal-950',
+                'bg-amber-50 border-amber-300 text-amber-950'
+            ];
+
+            shuffledOptions.forEach((opt, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-2 sm:gap-3 w-full';
+
+                const baseCardClass = `option-answer-btn game-btn ${pastelPalettes[idx % pastelPalettes.length]} hover:brightness-95 font-bold text-sm sm:text-lg lg:text-xl py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[82px] sm:min-h-[92px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-lg relative overflow-hidden text-center`;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = baseCardClass;
+                btn.dataset.baseClass = baseCardClass;
+                btn.dataset.cooldown = 'false';
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'relative z-10';
+                labelSpan.textContent = opt;
+                btn.appendChild(labelSpan);
+
+                btn.addEventListener('click', () => checkAnswer(opt, level, btn));
+
+                const ttsOptionBtn = document.createElement('button');
+                ttsOptionBtn.type = 'button';
+                ttsOptionBtn.dataset.silentClick = 'true';
+                ttsOptionBtn.className = 'option-tts-btn game-btn bg-sky-100 hover:bg-sky-200 border-sky-300 text-sky-900 rounded-3xl border-4 px-3.5 sm:px-5 flex items-center justify-center text-xl sm:text-2xl shadow-lg shrink-0';
+                ttsOptionBtn.title = 'Listen to this hypothesis or stop';
+                ttsOptionBtn.setAttribute('aria-label', `Listen to hypothesis ${idx + 1}: ${opt}`);
+                ttsOptionBtn.textContent = '🔊';
+                ttsOptionBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (GameState.isTransitioning) return;
+                    SpeechEngine.toggleSpeak(opt, btn, `option-${currentQ.conceptId}-${idx}`);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(ttsOptionBtn);
+                optionsContainer.appendChild(row);
+            });
+
+            document.getElementById('level-playarea').scrollTop = 0;
+
+            // Automatically narrate scenario with amber halo on #instruction-box
+            SpeechEngine.speak(currentQ.instruction, document.getElementById('instruction-box'), `prompt-${currentQ.conceptId}`);
+        }
+
+        function checkAnswer(selected, level, btnElement) {
+            if (GameState.isTransitioning || GameState.hasMasteredCurrentQuestion) return;
+
+            const currentQ = level.questions[GameState.currentQuestionIndex];
+            const allAnswerBtns = document.getElementById('level-options').querySelectorAll('.option-answer-btn');
+
+            if (selected === currentQ.correctAnswer) {
+                GameState.hasMasteredCurrentQuestion = true;
+                GameState.masteredConcepts.add(currentQ.conceptId);
+
+                if (countMasteredInLevel(level) === level.questions.length) {
+                    GameState.completedLevels.add(level.id);
+                    if (GameState.unlockedLevel === level.id && level.id < levelsData.length) {
+                        GameState.unlockedLevel++;
+                    }
+                    GameState.savedProgressLevel = Math.max(GameState.savedProgressLevel, GameState.unlockedLevel);
+                }
+
+                renderLevelStars(level);
+                updateHubProgressBadge();
+                SoundManager.playSuccess();
+
+                // Lock answer submission buttons (per-option Listen buttons stay usable for review)
+                allAnswerBtns.forEach(b => { b.disabled = true; });
+
+                btnElement.className = "option-answer-btn game-btn bg-emerald-600 border-emerald-700 text-white font-bold text-sm sm:text-lg lg:text-xl py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 scale-[1.015] h-auto min-h-[82px] sm:min-h-[92px] whitespace-normal break-words leading-snug flex items-center justify-center z-10 transition-transform duration-300 shadow-2xl text-center";
+
+                const rect = btnElement.getBoundingClientRect();
+                burstPounamuConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                charEl.classList.add('animate-bounce-fast');
+
+                const isLastQuestion = GameState.currentQuestionIndex >= level.questions.length - 1;
+                showFeedbackBanner('success', currentQ.successMsg, isLastQuestion);
+
+                const bannerEl = document.getElementById('feedback-banner');
+                SpeechEngine.speak(currentQ.successMsg, bannerEl, `feedback-${currentQ.conceptId}-success`);
+
+                // Smoothly scroll feedback banner into clear view on small screens
+                scheduleSafeTimer(() => {
+                    if (bannerEl && !bannerEl.classList.contains('hidden')) {
+                        bannerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                }, 120);
+            } else {
+                // Phase 7 Double-Tap Red-Lockout Fix: guard cooldown and restore exact dataset.baseClass
+                SoundManager.playError();
+
+                if (btnElement.dataset.cooldown !== 'true') {
+                    btnElement.dataset.cooldown = 'true';
+                    btnElement.className = "option-answer-btn game-btn bg-rose-500 border-rose-600 text-white font-bold text-sm sm:text-lg lg:text-xl py-3.5 px-4 sm:py-5 sm:px-6 rounded-3xl border-4 flex-1 h-auto min-h-[82px] sm:min-h-[92px] whitespace-normal break-words leading-snug flex items-center justify-center shadow-lg text-center";
+
+                    scheduleSafeTimer(() => {
+                        btnElement.dataset.cooldown = 'false';
+                        if (!GameState.hasMasteredCurrentQuestion && btnElement.dataset.baseClass) {
+                            btnElement.className = btnElement.dataset.baseClass;
+                        }
+                    }, 620);
+                }
+
+                const charEl = document.getElementById('level-character');
+                charEl.classList.remove('animate-float', 'error-shake');
+                void charEl.offsetWidth;
+                charEl.classList.add('error-shake');
+                scheduleSafeTimer(() => {
+                    charEl.classList.remove('error-shake');
+                    if (!GameState.hasMasteredCurrentQuestion) charEl.classList.add('animate-float');
+                }, 420);
+
+                showFeedbackBanner('clue', currentQ.hint, false);
+                const bannerEl = document.getElementById('feedback-banner');
+                SpeechEngine.speak(`Field clue: ${currentQ.hint}`, bannerEl, `feedback-${currentQ.conceptId}-clue`);
+            }
+        }
+
+        // Phase 3 Idempotent Self-Paced Advance (Next Investigation / Complete Stage)
+        function advanceFromCurrentBrief() {
+            if (!GameState.hasMasteredCurrentQuestion || GameState.hasAdvancedCurrentQuestion || GameState.isTransitioning) return;
+            const level = GameState.currentLevelObj;
+            if (!level || GameState.currentScreen !== 'level') return;
+
+            GameState.hasAdvancedCurrentQuestion = true;
+            GameState.isTransitioning = true;
+            SpeechEngine.stop();
+
+            if (GameState.currentQuestionIndex < level.questions.length - 1) {
+                const loader = document.getElementById('loading-overlay');
+                if (loader) {
+                    loader.classList.remove('hidden', 'pointer-events-none');
+                    loader.classList.add('flex', 'pointer-events-auto');
+                    scheduleSafeTimer(() => loader.classList.remove('opacity-0'), 10);
+                }
+
+                scheduleSafeTimer(() => {
+                    if (GameState.currentScreen !== 'level') {
+                        hideLoadingOverlayImmediate();
+                        return;
+                    }
+                    GameState.currentQuestionIndex++;
+                    loadLevel(level, true);
+                }, 420);
+            } else {
+                GameState.isTransitioning = false;
+                if (level.id === levelsData.length) {
+                    const modal = document.getElementById('modal-finale');
+                    mountTemplateSvg(document.getElementById('finale-kakapo'), 'svg-kakapo');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('finale-box').classList.remove('scale-90'), 10);
+                    SpeechEngine.speak("Tino Pai Rawa Atu! You completed all fifty Earth and Space Science investigations with Kākāpō!", null, 'finale-celebration');
+                } else {
+                    const modal = document.getElementById('modal-success');
+                    modal.classList.remove('hidden');
+                    scheduleSafeTimer(() => document.getElementById('success-box').classList.remove('scale-90'), 10);
+                    SpeechEngine.speak("Ka pai! Stage mastered! Return to the expedition map for your next stage.", null, 'stage-complete');
+                }
+            }
+        }
+
+        function closeAllModals(haltSpeech = true) {
+            if (haltSpeech) SpeechEngine.stop();
+            ['modal-educator', 'modal-success', 'modal-finale'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (modal && !modal.classList.contains('hidden')) {
+                    const box = modal.firstElementChild;
+                    if (box) box.classList.add('scale-90');
+                    scheduleSafeTimer(() => modal.classList.add('hidden'), 180);
+                }
+            });
+        }
+
+        function navigateToHub() {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+            hideFeedbackBanner();
+
+            GameState.currentScreen = 'hub';
+            GameState.isTransitioning = false;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+
+            document.getElementById('screen-level').classList.replace('slide-in-right', 'slide-out-right');
+            document.getElementById('screen-hub').classList.replace('slide-out-left', 'slide-in-right');
+            renderHub();
+        }
+
+        // Phase 7 Full QA & Progress Reset (shared by Hub Reset & Finale Restart)
+        function restartJourneyAndResetQa() {
+            clearPendingTimers();
+            hideLoadingOverlayImmediate();
+            SpeechEngine.stop();
+            closeAllModals(true);
+
+            GameState.unlockedLevel = 1;
+            GameState.savedProgressLevel = 1;
+            GameState.qaUnlockedAll = false;
+            GameState.completedLevels.clear();
+            GameState.masteredConcepts.clear();
+            GameState.currentLevelObj = null;
+            GameState.currentQuestionIndex = 0;
+            GameState.hasMasteredCurrentQuestion = false;
+            GameState.hasAdvancedCurrentQuestion = false;
+            GameState.isTransitioning = false;
+
+            updateQaUnlockButton();
+            navigateToHub();
+        }
+
+        function isAnyModalOpen() {
+            return ['modal-educator', 'modal-success', 'modal-finale'].some(id => {
+                const el = document.getElementById(id);
+                return el && !el.classList.contains('hidden');
+            });
+        }
+
+        /* =====================================================================
+         * 6. SINGLE-BOUND EVENT LISTENERS & STARTUP
+         * ===================================================================== */
+        window.onload = () => {
+            mountTemplateSvg(document.getElementById('hub-kakapo-badge'), 'svg-kakapo');
+            SpeechEngine.loadVoices();
+            updateQaUnlockButton();
+            renderHub();
+
+            // Hub QA Unlock All toggle (preserves true savedProgressLevel)
+            document.getElementById('btn-qa-unlock')?.addEventListener('click', () => {
+                GameState.qaUnlockedAll = !GameState.qaUnlockedAll;
+                if (!GameState.qaUnlockedAll) {
+                    GameState.unlockedLevel = GameState.savedProgressLevel;
+                }
+                updateQaUnlockButton();
+                renderHub();
+            });
+
+            // Hub Full Reset Progress
+            document.getElementById('btn-reset-hub')?.addEventListener('click', () => {
+                restartJourneyAndResetQa();
+            });
+
+            // Permanently Unblocked Back to Map button
+            document.getElementById('btn-back')?.addEventListener('click', () => {
+                navigateToHub();
+            });
+
+            // Self-Paced Advance button inside Feedback Banner
+            document.getElementById('btn-next-brief')?.addEventListener('click', () => {
+                advanceFromCurrentBrief();
+            });
+
+            // Replay/Stop Feedback Narration button
+            document.getElementById('btn-listen-feedback')?.addEventListener('click', () => {
+                if (!GameState.activeFeedbackText) return;
+                SpeechEngine.toggleSpeak(GameState.activeFeedbackText, document.getElementById('feedback-banner'), `feedback-replay-${GameState.activeFeedbackText}`);
+            });
+
+            // Stage Success Modal CTA
+            document.getElementById('btn-next')?.addEventListener('click', () => {
+                closeAllModals(true);
+                navigateToHub();
+            });
+
+            // Finale Modal Restart CTA
+            document.getElementById('btn-restart')?.addEventListener('click', () => {
+                restartJourneyAndResetQa();
+            });
+
+            // Top-Right Read Aloud / Stop
+            document.getElementById('btn-speech')?.addEventListener('click', () => {
+                if (GameState.currentScreen === 'hub') {
+                    const hubEl = document.getElementById('hub-instruction');
+                    SpeechEngine.toggleSpeak(hubEl.textContent, null, 'hub-instruction');
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const currentQ = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(currentQ.instruction, document.getElementById('instruction-box'), `prompt-${currentQ.conceptId}`);
+                }
+            });
+
+            // Top-Right Speech Pacing Toggle (0.96x / 0.84x / 1.08x)
+            document.getElementById('btn-speed')?.addEventListener('click', () => {
+                const mode = SpeechPacing.cycle();
+                document.getElementById('speed-icon').textContent = mode.icon;
+                document.getElementById('speed-label').textContent = mode.label;
+                document.getElementById('speed-short').textContent = mode.shortLabel;
+                document.getElementById('btn-speed').title = mode.title;
+
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'hub') {
+                    SpeechEngine.speak(document.getElementById('hub-instruction').textContent, null, 'hub-instruction');
+                } else if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const currentQ = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.speak(currentQ.instruction, document.getElementById('instruction-box'), `prompt-${currentQ.conceptId}`);
+                }
+            });
+
+            // Keyboard-Accessible Question Speech Bubble (Click + Enter/Space)
+            const instrBox = document.getElementById('instruction-box');
+            const handlePromptToggle = () => {
+                if (GameState.isTransitioning) return;
+                if (GameState.currentScreen === 'level' && GameState.currentLevelObj) {
+                    const currentQ = GameState.currentLevelObj.questions[GameState.currentQuestionIndex];
+                    SpeechEngine.toggleSpeak(currentQ.instruction, instrBox, `prompt-${currentQ.conceptId}`);
+                }
+            };
+            instrBox?.addEventListener('click', handlePromptToggle);
+            instrBox?.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handlePromptToggle();
+                }
+            });
+
+            // Mobile Scroll Helper Pill
+            document.getElementById('btn-scroll-hint')?.addEventListener('click', () => {
+                const optionsEl = document.getElementById('level-options');
+                if (optionsEl) optionsEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // Educator Notes & Voice Selector Modal
+            document.getElementById('btn-educator')?.addEventListener('click', () => {
+                SpeechEngine.stop();
+                SpeechEngine.loadVoices();
+                const modal = document.getElementById('modal-educator');
+                modal.classList.remove('hidden');
+                scheduleSafeTimer(() => document.getElementById('educator-box').classList.remove('scale-90'), 10);
+            });
+
+            document.getElementById('btn-close-educator')?.addEventListener('click', () => {
+                closeAllModals(true);
+            });
+
+            document.getElementById('voice-selector')?.addEventListener('change', (e) => {
+                SpeechEngine.userSelectedVoiceURI = e.target.value || null;
+                SpeechEngine.loadVoices();
+            });
+
+            // Earth & Space Science Test Read-Aloud sample
+            document.getElementById('btn-test-voice')?.addEventListener('click', () => {
+                SpeechEngine.toggleSpeak(
+                    "Kia ora, Junior Kaitiaki! Welcome to Kākāpō's Advanced Earth and Space Science Journey across Aotearoa. Explore Earth's 23.5° axial tilt, 71% ocean coverage, stratospheric UV protection, and kaitiakitanga.",
+                    document.getElementById('btn-test-voice'),
+                    'test-voice-sample'
+                );
+            });
+
+            // Decoupled SFX & Ambient Music Toggles
+            document.getElementById('btn-sfx')?.addEventListener('click', () => SoundManager.toggleSfx());
+            document.getElementById('btn-music')?.addEventListener('click', () => SoundManager.toggleMusic());
+
+            // Global Keyboard Shortcuts: Escape closes modals; guarded Enter advances after mastery
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isAnyModalOpen()) {
+                    e.preventDefault();
+                    closeAllModals(true);
+                    return;
+                }
+                if (e.key === 'Enter' && !isAnyModalOpen() && GameState.currentScreen === 'level' && GameState.hasMasteredCurrentQuestion && !GameState.hasAdvancedCurrentQuestion && !GameState.isTransitioning) {
+                    const activeEl = document.activeElement;
+                    if (activeEl && (activeEl.id === 'instruction-box' || activeEl.tagName === 'BUTTON')) return;
+                    e.preventDefault();
+                    advanceFromCurrentBrief();
+                }
+            });
+
+            // Global Tactile Click SFX with data-silent-click="true" suppression on audio controls
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('.game-btn');
+                if (btn && btn.dataset.silentClick !== 'true') {
+                    SoundManager.playClick();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
